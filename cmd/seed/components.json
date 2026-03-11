@@ -1,0 +1,948 @@
+[
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;h1&gt;</text></svg>",
+        "Category": "Base",
+        "attributes": {"data-base": "title", "data-baseUser": "title", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "heading",
+        "TagName": "h1",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{title}}",
+        "Columns": "{'title'}",
+        "Placeholders": "{'title'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;h2&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "title", "data-baseUser": "title", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "heading",
+        "TagName": "h2",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{title}}",
+        "Columns": "{'title'}",
+        "Placeholders": "{'title'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;h3&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "title", "data-baseUser": "title", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "heading",
+        "TagName": "h3",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{title}}",
+        "Columns": "{'title'}",
+        "Placeholders": "{'title'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;h4&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "title", "data-baseUser": "title", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "heading",
+        "TagName": "h4",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{title}}",
+        "Columns": "{'title'}",
+        "Placeholders": "{'title'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;h5&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "title", "data-baseUser": "title", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "heading",
+        "TagName": "h5",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{title}}",
+        "Columns": "{'title'}",
+        "Placeholders": "{'title'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;h6&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "title", "data-baseUser": "title", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "heading",
+        "TagName": "h6",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{title}}",
+        "Columns": "{'title'}",
+        "Placeholders": "{'title'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;p&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "paragraph", "data-baseUser": "paragraph", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "paragraph",
+        "TagName": "p",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;span&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "paragraph", "data-baseUser": "paragraph", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "text",
+        "TagName": "span",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;b&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "paragraph", "data-baseUser": "paragraph", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "bold",
+        "TagName": "b",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;strong&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "paragraph", "data-baseUser": "paragraph", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "text",
+        "TagName": "strong",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;i&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "paragraph", "data-baseUser": "paragraph", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "italics",
+        "TagName": "i",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;em&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "paragraph", "data-baseUser": "paragraph", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "emphasized",
+        "TagName": "em",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;u&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "paragraph", "data-baseUser": "paragraph", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "underlined",
+        "TagName": "u",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;small&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "paragraph", "data-baseUser": "paragraph", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "smaller",
+        "TagName": "small",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;mark&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "paragraph", "data-baseUser": "paragraph", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "highlighted",
+        "TagName": "mark",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;sup&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "paragraph", "data-baseUser": "paragraph", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "superscript",
+        "TagName": "sup",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;sub&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "paragraph", "data-baseUser": "paragraph", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "subscript",
+        "TagName": "sub",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;abbr&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "paragraph", "data-baseUser": "paragraph", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "abbreviations",
+        "TagName": "abbr",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;cite&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "paragraph", "data-baseUser": "paragraph", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "definition",
+        "TagName": "cite",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;blockquote&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "paragraph", "data-baseUser": "paragraph", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "block",
+        "TagName": "blockquote",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;q&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "paragraph", "data-baseUser": "paragraph", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "quotation",
+        "TagName": "q",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;code&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "paragraph", "data-baseUser": "paragraph", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "monospaced",
+        "TagName": "code",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;pre&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "title", "data-baseUser": "title", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "preformatted",
+        "TagName": "pre",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;kbd&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "title", "data-baseUser": "title", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "monospaced",
+        "TagName": "kbd",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "title": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;ul&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {},
+        "Style": "",
+        "Type": "vignettes",
+        "TagName": "ul",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "",
+        "Columns": "",
+        "Placeholders": "",
+        "Data": [{
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;ol&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {},
+        "Style": "",
+        "Type": "numbered",
+        "TagName": "ol",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "",
+        "Columns": "",
+        "Placeholders": "",
+        "Data": [{
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;li&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "list", "data-baseUser": "list", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "list",
+        "TagName": "li",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{list}}",
+        "Columns": "{'list'}",
+        "Placeholders": "{'list'}",
+        "Data": [{
+            "list": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&lt;dl&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "list", "data-baseUser": "list", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "definition",
+        "TagName": "dl",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{list}}",
+        "Columns": "{'list'}",
+        "Placeholders": "{'list'}",
+        "Data": [{
+            "list": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&dt;dl&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "paragraph", "data-baseUser": "paragraph", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "definition",
+        "TagName": "dt",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "paragraph": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&dt;dd&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "paragraph", "data-baseUser": "paragraph", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "definition",
+        "TagName": "dd",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{paragraph}}",
+        "Columns": "{'paragraph'}",
+        "Placeholders": "{'paragraph'}",
+        "Data": [{
+            "paragraph": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&dt;table&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "title", "data-baseUser": "title", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "table",
+        "TagName": "table",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "",
+        "Columns": "",
+        "Placeholders": "",
+        "Data": [{
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&dt;thead&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {},
+        "Style": "",
+        "Type": "header",
+        "TagName": "thead",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "",
+        "Columns": "",
+        "Placeholders": "",
+        "Data": [{
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&dt;tbody&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {},
+        "Style": "",
+        "Type": "body",
+        "TagName": "tbody",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "",
+        "Columns": "",
+        "Placeholders": "",
+        "Data": [{
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&dt;tfoot&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {},
+        "Style": "",
+        "Type": "foot",
+        "TagName": "tfoot",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "",
+        "Columns": "",
+        "Placeholders": "",
+        "Data": [{
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&dt;tr&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {},
+        "Style": "",
+        "Type": "row",
+        "TagName": "tr",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "",
+        "Columns": "",
+        "Placeholders": "",
+        "Data": [{
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&th;tr&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "list", "data-baseUser": "list", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "cell",
+        "TagName": "th",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{list}}",
+        "Columns": "{'list'}",
+        "Placeholders": "{'list'}",
+        "Data": [{
+            "list": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&th;td&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "list", "data-baseUser": "list", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "cell",
+        "TagName": "td",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{list}}",
+        "Columns": "{'list'}",
+        "Placeholders": "{'list'}",
+        "Data": [{
+            "list": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&th;caption&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "list", "data-baseUser": "list", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "title",
+        "TagName": "caption",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{list}}",
+        "Columns": "{'list'}",
+        "Placeholders": "{'list'}",
+        "Data": [{
+            "list": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg viewBox='0 0 24 24'><path d='M19,19H5V5H19M19,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M13.96,12.29L11.21,15.83L9.25,13.47L6.5,17H17.5L13.96,12.29Z'></path></svg>",
+        "Category": "Base",
+        "Attributes": {"src": "", "data-base": "url", "data-baseUser": "url", "data-typeReport": "Base", "type": ""},
+        "Style": "",
+        "Type": "image",
+        "TagName": "img",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "",
+        "Columns": "{'url'}",
+        "Placeholders": "{'url'}",
+        "Data": [{
+            "url": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&th;qr&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"src": "https://path/image", "type": "qr", "data-base": "url", "data-baseUser": "url", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "image",
+        "TagName": "img",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{url}}",
+        "Columns": "{'url'}",
+        "Placeholders": "{'url'}",
+        "Data": [{
+            "url": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&th;barCode&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"src": "https://path/image", "type": "barCode", "data-base": "url", "data-baseUser": "url", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "image",
+        "TagName": "img",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{url}}'",
+        "Columns": "{'url'}",
+        "Placeholders": "{'url'}",
+        "Data": [{
+            "url": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&th;figure&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {},
+        "Style": "",
+        "Type": "container",
+        "TagName": "figure",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "",
+        "Columns": "",
+        "Placeholders": "",
+        "Data": [{
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&th;figcaption&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "list", "data-baseUser": "list", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "legend",
+        "TagName": "figcaption",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{list}}",
+        "Columns": "{'list'}",
+        "Placeholders": "{'list'}",
+        "Data": [{
+            "list": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&th;picture&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {"data-base": "list", "data-baseUser": "list", "data-typeReport": "Base"},
+        "Style": "",
+        "Type": "converters",
+        "TagName": "picture",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "{{list}}",
+        "Columns": "{'list'}",
+        "Placeholders": "{'list'}",
+        "Data": [{
+            "list": "cualquier texto"
+        }]
+    },
+    {
+        "TypeReport": "Base",
+        "Label": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'><rect width='100%' height='100%' fill='#f8f8f8' rx='5'></rect><text x='50%' y='50%' font-family='Arial, sans-serif' font-size='24' font-weight='bold' text-anchor='middle' alignment-baseline='middle' fill='#333'>&th;svg&gt;</text></svg>",
+        "Category": "Base",
+        "Attributes": {},
+        "Style": "",
+        "Type": "converters",
+        "TagName": "svg",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "",
+        "Columns": "",
+        "Placeholders": "",
+        "Data": [{
+        }]
+    },
+    {
+        "TypeReport": "Product Label",
+        "Label": "<svg viewBox='0 0 24 24'><path fill='currentColor' d='M18.5,4L19.66,8.35L18.7,8.61C18.25,7.74 17.79,6.87 17.26,6.43C16.73,6 16.11,6 15.5,6H13V16.5C13,17 13,17.5 13.33,17.75C13.67,18 14.33,18 15,18V19H9V18C9.67,18 10.33,18 10.67,17.75C11,17.5 11,17 11,16.5V6H8.5C7.89,6 7.27,6 6.74,6.43C6.21,6.87 5.75,7.74 5.3,8.61L4.34,8.35L5.5,4H18.5Z'></path></svg>Table",
+        "Category": "Looses",
+        "Attributes": {},
+        "Style": "#tablewithoutborder1 { width: 100%; background-color: crimson; border-collapse: collapse; border-color: red #32a1ce; }",
+        "Type": "cell",
+        "TagName": "td",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "<table id='tablewithoutborder1'><thead><tr><th>Nombre</th><th>Edad</th><th>País</th></tr></thead><tbody><tr><td>{{col11}}</td><td>{{col12}}</td><td>{{col13}}</td></tr><tr><td>{{col21}}</td><td>{{col22}}</td><td>{{col23}}</td></tr><tr><td>default31</td><td>default32</td><td>default33</td></tr></tbody></table>",
+        "Columns": "{'col11', 'col12', 'col13', 'col21', 'col22', 'col23', 'col31', 'col32', 'col33'}",
+        "Placeholders": "{'col11', 'col12', 'col13', 'col21', 'col22', 'col23', 'col31', 'col32', 'col33'}",
+        "Data": [{
+            "col11": "col0101",
+            "col12": "col0102",
+            "col13": "col0103"
+        }, {
+            "col21": "col0201",
+            "col22": "col0202",
+            "col23": "col0203"
+        }]
+    },
+    {
+        "TypeReport": "Product Label",
+        "Label": "<svg viewBox='0 0 24 24'><path fill='currentColor' d='M18.5,4L19.66,8.35L18.7,8.61C18.25,7.74 17.79,6.87 17.26,6.43C16.73,6 16.11,6 15.5,6H13V16.5C13,17 13,17.5 13.33,17.75C13.67,18 14.33,18 15,18V19H9V18C9.67,18 10.33,18 10.67,17.75C11,17.5 11,17 11,16.5V6H8.5C7.89,6 7.27,6 6.74,6.43C6.21,6.87 5.75,7.74 5.3,8.61L4.34,8.35L5.5,4H18.5Z'></path></svg>Table2",
+        "Category": "Looses",
+        "Attributes": {},
+        "Style": "#tablewithborder2 { width: 100%; background-color: yellowgreen; border: solid 1px; border-collapse: collapse; border-color: red #32a1ce; }",
+        "Type": "cell",
+        "TagName": "td",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "<table id='tablewithborder2'><thead><tr><th>Nombre</th><th>Edad</th><th>País</th></tr></thead><tbody><tr><td>{{col11}}</td><td>{{col12}}</td><td>{{col13}}</td></tr><tr><td>{{col21}}</td><td>{{col22}}</td><td>{{col23}}</td></tr><tr><td>default31</td><td>default32</td><td>default33</td></tr></tbody></table>",
+        "Columns": "{'col11', 'col12', 'col13', 'col21', 'col22', 'col23', 'col31', 'col32', 'col33'}",
+        "Placeholders": "{'col11', 'col12', 'col13', 'col21', 'col22', 'col23', 'col31', 'col32', 'col33'}",
+        "Data": [{
+            "col11": "col0101",
+            "col12": "col0102",
+            "col13": "col0103"
+        }, {
+            "col21": "col0201",
+            "col22": "col0202",
+            "col23": "col0203"
+        }]
+    },
+    {
+        "TypeReport": "Product Label",
+        "Label": "<svg viewBox='0 0 24 24'><path fill='currentColor' d='M18.5,4L19.66,8.35L18.7,8.61C18.25,7.74 17.79,6.87 17.26,6.43C16.73,6 16.11,6 15.5,6H13V16.5C13,17 13,17.5 13.33,17.75C13.67,18 14.33,18 15,18V19H9V18C9.67,18 10.33,18 10.67,17.75C11,17.5 11,17 11,16.5V6H8.5C7.89,6 7.27,6 6.74,6.43C6.21,6.87 5.75,7.74 5.3,8.61L4.34,8.35L5.5,4H18.5Z'></path></svg>Table3",
+        "Category": "Looses",
+        "Attributes": {},
+        "Style": "#tablewithborder3 { width: 100%; background-color: purple; border: solid 1px; border-collapse: collapse; border-color: red #32a1ce; }",
+        "Type": "cell",
+        "TagName": "td",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "<table id='tablewithborder3'><thead><tr><th>Nombre</th><th>Edad</th><th>País</th></tr></thead><tbody><tr><td>{{col11}}</td><td>{{col12}}</td><td>{{col13}}</td></tr><tr><td>{{col21}}</td><td>{{col22}}</td><td>{{col23}}</td></tr><tr><td>default31</td><td>default32</td><td>default33</td></tr></tbody></table>",
+        "Columns": "{'col11', 'col12', 'col13', 'col21', 'col22', 'col23', 'col31', 'col32', 'col33'}",
+        "Placeholders": "{'col11', 'col12', 'col13', 'col21', 'col22', 'col23', 'col31', 'col32', 'col33'}",
+        "Data": [{
+            "col11": "col0101",
+            "col12": "col0102",
+            "col13": "col0103"
+        }, {
+            "col21": "col0201",
+            "col22": "col0202",
+            "col23": "col0203"
+        }]
+    },
+    {
+        "TypeReport": "Product Label",
+        "Label": "<svg viewBox='0 0 24 24'><path fill='currentColor' d='M18.5,4L19.66,8.35L18.7,8.61C18.25,7.74 17.79,6.87 17.26,6.43C16.73,6 16.11,6 15.5,6H13V16.5C13,17 13,17.5 13.33,17.75C13.67,18 14.33,18 15,18V19H9V18C9.67,18 10.33,18 10.67,17.75C11,17.5 11,17 11,16.5V6H8.5C7.89,6 7.27,6 6.74,6.43C6.21,6.87 5.75,7.74 5.3,8.61L4.34,8.35L5.5,4H18.5Z'></path></svg>Table 4",
+        "Category": "Looses",
+        "Attributes": {},
+        "Style": "*{ padding: 5px;} #tableconbordes { border-collapse: collapse; width: 100%;  } .tableconbordesheader { border: 1px solid #000; padding: 8px; font-weight: bold; }",
+        "Type": "cell",
+        "TagName": "td",
+        "Removable": true,
+        "Draggable": "['tr']",
+        "Copyable": true,
+        "Dropable": true,
+        "Content": "<table id='tableconbordes'><thead><tr><th class='tableconbordesheader'>Nombre</th><th class='tableconbordesheader'>Edad</th><th class='tableconbordesheader'>Ciudad</th></tr></thead><tbody><tr><td style='border: 1px solid #000; padding: 8px;'>Juan Pérez</td><td style='border: 1px solid #000; padding: 8px;'>30</td><td style='border: 1px solid #000; padding: 8px;'>La Paz</td></tr><tr><td style='border: 1px solid #000; padding: 8px;'>Ana Gómez</td><td style='border: 1px solid #000; padding: 8px;'>25</td><td style='border: 1px solid #000; padding: 8px;'>Cochabamba</td></tr></tbody></table>",
+        "Columns": "{'col11', 'col12', 'col13', 'col21', 'col22', 'col23', 'col31', 'col32', 'col33'}",
+        "Placeholders": "{'col11', 'col12', 'col13', 'col21', 'col22', 'col23', 'col31', 'col32', 'col33'}",
+        "Data": [{
+            "col11": "col0101",
+            "col12": "col0102",
+            "col13": "col0103"
+        }, {
+            "col21": "col0201",
+            "col22": "col0202",
+            "col23": "col0203"
+        }]
+    }
+]

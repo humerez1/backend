@@ -1,0 +1,2805 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>controllers: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">templates/controllers/apiKeyController.go (100.0%)</option>
+				
+				<option value="file1">templates/controllers/applicationController.go (0.0%)</option>
+				
+				<option value="file2">templates/controllers/authController.go (0.0%)</option>
+				
+				<option value="file3">templates/controllers/componentController.go (0.0%)</option>
+				
+				<option value="file4">templates/controllers/dimensionController.go (0.0%)</option>
+				
+				<option value="file5">templates/controllers/endpointconsumptionController.go (0.0%)</option>
+				
+				<option value="file6">templates/controllers/imageController.go (0.0%)</option>
+				
+				<option value="file7">templates/controllers/permissionController.go (0.0%)</option>
+				
+				<option value="file8">templates/controllers/printNodeController.go (0.0%)</option>
+				
+				<option value="file9">templates/controllers/roleController.go (0.0%)</option>
+				
+				<option value="file10">templates/controllers/templateCodeController.go (0.0%)</option>
+				
+				<option value="file11">templates/controllers/usersController.go (0.0%)</option>
+				
+				<option value="file12">templates/controllers/warehouseController.go (0.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package controllers
+
+import (
+        "templates/controllers/response"
+        "templates/dto"
+        "templates/services"
+
+        "github.com/gofiber/fiber/v2"
+)
+
+type ApiKeyController struct {
+        ApiKeyService services.ApiKeyServiceInterface
+}
+
+/*
+GenerateApiKey genera una API key para un usuario y aplicación específicos
+
+@Summary Generar API key de usuario
+@Description Genera una API key para el email y aplicación proporcionados. Si no existen, los crea automáticamente
+@Tag ApiKey
+@Accept json
+@Produce json
+@Param input body dto.ApiKeyRequest true "Email del usuario y nombre de la aplicación"
+@Success 200 {object} response.ResponseHTTP
+@Failure 400 {object} response.ResponseHTTP
+@Failure 500 {object} response.ResponseHTTP
+@Router /api/v1/apikey/generate [post]
+*/
+func (ac *ApiKeyController) GenerateApiKey(c *fiber.Ctx) error <span class="cov8" title="1">{
+        var data dto.ApiKeyRequest
+        if err := c.BodyParser(&amp;data); err != nil </span><span class="cov8" title="1">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "Invalid request format",
+                        Data:    nil,
+                })
+        }</span>
+
+        // Validar campos requeridos
+        <span class="cov8" title="1">if data.Email == "" || data.App == "" </span><span class="cov8" title="1">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "Email and app are required fields",
+                        Data:    nil,
+                })
+        }</span>
+
+        // Generar la API key (crea usuario y aplicación si no existen)
+        <span class="cov8" title="1">userApiKey, err := ac.ApiKeyService.GenerateApiKey(data.Email, data.App)
+        if err != nil </span><span class="cov8" title="1">{
+                return c.Status(fiber.StatusInternalServerError).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+
+        // Preparar respuesta con la API key
+        <span class="cov8" title="1">responseData := fiber.Map{
+                "api_key":    userApiKey.ApiKey,
+                "expires_at": userApiKey.ExpiresAt,
+                "user": fiber.Map{
+                        "id":         userApiKey.User.Id,
+                        "email":      userApiKey.User.Email,
+                        "first_name": userApiKey.User.FirstName,
+                        "last_name":  userApiKey.User.LastName,
+                },
+                "application": fiber.Map{
+                        "id":   userApiKey.Application.Id,
+                        "name": userApiKey.Application.Name,
+                },
+        }
+
+        return c.Status(fiber.StatusOK).JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "API key generated successfully (user and/or application created if needed)",
+                Data:    responseData,
+        })</span>
+}
+
+/*
+ValidateApiKey valida si una API key es válida y no ha expirado
+
+@Summary Validar API key
+@Description Valida si una API key existe y no ha expirado
+@Tag ApiKey
+@Accept json
+@Produce json
+@Param apikey query string true "API key a validar"
+@Success 200 {object} response.ResponseHTTP
+@Failure 400 {object} response.ResponseHTTP
+@Failure 404 {object} response.ResponseHTTP
+@Router /api/v1/apikey/validate [get]
+*/
+func (ac *ApiKeyController) ValidateApiKey(c *fiber.Ctx) error <span class="cov8" title="1">{
+        apiKey := c.Query("apikey")
+        if apiKey == "" </span><span class="cov8" title="1">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "API key parameter is required",
+                        Data:    nil,
+                })
+        }</span>
+
+        // Buscar la API key en la base de datos
+        <span class="cov8" title="1">userApiKey, err := ac.ApiKeyService.GetApiKeyByValue(apiKey)
+        if err != nil </span><span class="cov8" title="1">{
+                statusCode := fiber.StatusNotFound
+                if err.Error() != "api key not found" </span><span class="cov8" title="1">{
+                        statusCode = fiber.StatusInternalServerError
+                }</span>
+
+                <span class="cov8" title="1">return c.Status(statusCode).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })</span>
+        }
+
+        // Verificar si la API key es válida (no ha expirado)
+        <span class="cov8" title="1">if !ac.ApiKeyService.IsApiKeyValid(userApiKey) </span><span class="cov8" title="1">{
+                return c.Status(fiber.StatusUnauthorized).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "API key has expired",
+                        Data:    nil,
+                })
+        }</span>
+
+        // Preparar respuesta con información de la API key
+        <span class="cov8" title="1">responseData := fiber.Map{
+                "valid":      true,
+                "expires_at": userApiKey.ExpiresAt,
+                "user": fiber.Map{
+                        "id":         userApiKey.User.Id,
+                        "email":      userApiKey.User.Email,
+                        "first_name": userApiKey.User.FirstName,
+                        "last_name":  userApiKey.User.LastName,
+                },
+                "application": fiber.Map{
+                        "id":   userApiKey.Application.Id,
+                        "name": userApiKey.Application.Name,
+                },
+        }
+
+        return c.Status(fiber.StatusOK).JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "API key is valid",
+                Data:    responseData,
+        })</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package controllers
+
+import (
+        "fmt"
+        "strconv"
+        "templates/controllers/response"
+        "templates/middlewares"
+        "templates/models"
+        "templates/services"
+
+        "github.com/gofiber/fiber/v2"
+)
+
+type ApplicationController struct {
+        ApplicationService services.ApplicationServiceInterface
+}
+
+func (ac *ApplicationController) AllApplications(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "applications")
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        page, _ := strconv.Atoi(c.Query("page", "1"))
+        limit, _ := strconv.Atoi(c.Query("limit", "15"))
+        search := c.Query("search", "")
+        name := c.Query("name", "")
+        sortBy := c.Query("sortBy", "created_at")
+        sortOrder := c.Query("sortOrder", "desc")
+        queryOptions := services.ApplicationsOptions{
+                Page:      page,
+                Limit:     limit,
+                Search:    search,
+                Name:      name,
+                SortBy:    sortBy,
+                SortOrder: sortOrder,
+        }
+
+        applications := ac.ApplicationService.GetApplications(queryOptions, userId)
+        // return c.JSON(applications)
+        return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "Applications retrieved successfully",
+                Data:    applications,
+        })</span>
+}
+
+func (ac *ApplicationController) CreateApplication(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "applications")
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        var applicationDto fiber.Map
+        if err := c.BodyParser(&amp;applicationDto); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">application := models.Application{
+                Name: applicationDto["name"].(string),
+        }
+        if _, err := ac.ApplicationService.PostApplication(&amp;application); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        // return c.JSON(&amp;application)
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "Application created successfully",
+                Data:    &amp;application,
+        })</span>
+}
+
+func (ac *ApplicationController) UpdateApplication(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "applications")
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        id, _ := strconv.Atoi(c.Params("id"))
+        var application models.Application
+        if err := c.BodyParser(&amp;application); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">if _, err := ac.ApplicationService.PutApplication(&amp;application, uint(id)); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        // return c.JSON(&amp;application)
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "Application updated successfully",
+                Data:    &amp;application,
+        })</span>
+}
+
+func (ac *ApplicationController) DeleteApplication(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "applications")
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        id, _ := strconv.Atoi(c.Params("id"))
+        var application models.Application
+        if _, err := ac.ApplicationService.DeleteApplication(&amp;application, uint(id)); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">return nil</span>
+}
+
+func (ac *ApplicationController) RestoreApplication(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "applications")
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        id, _ := strconv.Atoi(c.Params("id"))
+        var application models.Application
+        if err := ac.ApplicationService.RestoreApplication(&amp;application, uint(id)); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package controllers
+
+import (
+        "fmt"
+        "strconv"
+        "templates/controllers/response"
+        "templates/dto"
+        "templates/models"
+        "templates/services"
+        "templates/util"
+        "time"
+
+        "github.com/gofiber/fiber/v2"
+)
+
+type AuthController struct {
+        AuthService services.AuthServicesInterface
+}
+
+/*
+Register registra un nuevo usuario
+
+@Summary Registro de usuario
+@Description Registra un nuevo usuario con nombre, email y contraseña
+@Tag Auth
+@Accept json
+@Produce json
+@Param input body map[string]string true "Datos del usuario: first_name, last_name, email, password, password_confirm"
+@Success 200 {object} response.ResponseHTTP
+@Failure 400 {object} response.ResponseHTTP
+@Router /api/register [post]
+*/
+func (ac *AuthController) Register(c *fiber.Ctx) error <span class="cov0" title="0">{
+        var data map[string]string
+        if err := c.BodyParser(&amp;data); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">if data["password"] != data["password_confirm"] </span><span class="cov0" title="0">{
+                c.Status(400)
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "passwords do not watch",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">user := models.User{
+                FirstName: data["first_name"],
+                LastName:  data["last_name"],
+                Email:     data["email"],
+                RoleId:    3,
+        }
+        if err := ac.AuthService.SetPassword(&amp;user, data["password"]); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">ac.AuthService.PostRegister(&amp;user)
+        return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "Successfully registered",
+                Data:    user,
+        })</span>
+}
+
+// Login autentica a un usuario
+//
+// @Summary Login de usuario
+// @Description Inicia sesión usando email y contraseña y devuelve un JWT
+// @Tag Auth
+// @Accept json
+// @Produce json
+// @Param input body dto.LoginRequest true "Credenciales del usuario"
+// @Success 200 {object} response.ResponseHTTP
+// @Failure 400 {object} response.ResponseHTTP
+// @Router /api/v1/login [post]
+func (ac *AuthController) Login(c *fiber.Ctx) error <span class="cov0" title="0">{
+        var data dto.LoginRequest
+        if err := c.BodyParser(&amp;data); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span> //fmt.Println(data)
+        <span class="cov0" title="0">var user models.User
+        ac.AuthService.GetByEmail(&amp;user, data.Email)
+        if user.Id == 0 </span><span class="cov0" title="0">{
+                c.Status(400)
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "not found",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(user)
+        if err := ac.AuthService.ComparePassword(&amp;user, data.Password); err != nil </span><span class="cov0" title="0">{
+                c.Status(400)
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "incorrect password",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Printf("user.Id: %v\n", user.Id)
+        applyJWT := util.ApplyJWTStruct{
+                JWT: &amp;util.JWTStruct{},
+        }
+        token, err := applyJWT.JWT.GenerateJwt(strconv.Itoa(int(user.Id)))
+        if err != nil </span><span class="cov0" title="0">{
+                return c.SendStatus(fiber.StatusInternalServerError)
+        }</span>
+        <span class="cov0" title="0">cookie := fiber.Cookie{
+                Name:     "jwt",
+                Value:    token,
+                Expires:  time.Now().Add(time.Hour * 24),
+                HTTPOnly: true,
+                Secure:   false,
+                SameSite: "none",
+        }
+        c.Cookie(&amp;cookie)
+        return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "success",
+                Data:    nil,
+        })</span>
+}
+
+// User obtiene el usuario autenticado
+//
+// @Summary Obtener datos del usuario
+// @Description Retorna los datos del usuario a partir del JWT en la cookie
+// @Tag Auth
+// @Produce json
+// @Success 200 {object} models.User
+// @Failure 401 {object} response.ResponseHTTP
+// @Router /api/v1/user [get]
+func (ac *AuthController) User(c *fiber.Ctx) error <span class="cov0" title="0">{
+        cookie := c.Cookies("jwt")
+        applyJWT := util.ApplyJWTStruct{
+                JWT: &amp;util.JWTStruct{},
+        }
+        idStr, _ := applyJWT.JWT.ParseJwt(cookie)
+        id, _ := strconv.Atoi(idStr)
+        var user models.User
+        User, _ := ac.AuthService.GetById(&amp;user, uint(id))
+        return c.JSON(User)
+}</span>
+
+// Logout cierra sesión del usuario
+//
+// @Summary Logout
+// @Description Elimina la cookie JWT para cerrar sesión
+// @Tag Auth
+// @Produce json
+// @Success 200 {object} response.ResponseHTTP
+// @Router /api/v1/logout [post]
+func (ac *AuthController) Logout(c *fiber.Ctx) error <span class="cov0" title="0">{
+        cookie := fiber.Cookie{
+                Name:     "jwt",
+                Value:    "",
+                Expires:  time.Now().Add(-time.Hour),
+                HTTPOnly: true,
+        }
+        c.Cookie(&amp;cookie)
+        return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "success",
+                Data:    nil,
+        })
+}</span>
+
+/*
+UpdateInfo actualiza los datos del usuario
+
+@Summary Actualizar perfil del usuario
+@Description Modifica el nombre y correo electrónico del usuario autenticado
+@Tag Auth
+@Accept json
+@Produce json
+@Param input body dto.UpdateInfoRequest true "Nombres y correo del usuario"
+@Success 200 {object} response.ResponseHTTP
+@Failure 400 {object} response.ResponseHTTP
+@Router /api/user [put]
+*/
+func (ac *AuthController) UpdateInfo(c *fiber.Ctx) error <span class="cov0" title="0">{
+        var data dto.UpdateInfoRequest
+        if err := c.BodyParser(&amp;data); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">cookie := c.Cookies("jwt")
+        applyJWT := util.ApplyJWTStruct{
+                JWT: &amp;util.JWTStruct{},
+        }
+        idStr, _ := applyJWT.JWT.ParseJwt(cookie)
+        id, _ := strconv.Atoi(idStr)
+
+        user := models.User{
+                Id:        uint(id),
+                FirstName: data.FirstName,
+                LastName:  data.LastName,
+                Email:     data.Email,
+        }
+
+        if err := ac.AuthService.PutUser(&amp;user); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "User Updated successfully",
+                Data:    user,
+        })</span>
+}
+
+// UpdatePassword actualiza la contraseña del usuario
+//
+// @Summary Cambiar contraseña
+// @Description Permite al usuario autenticado actualizar su contraseña
+// @Tag Auth
+// @Accept json
+// @Produce json
+// @Param input body dto.UpdatePasswordRequest true "Nueva contraseña"
+// @Success 200 {object} response.ResponseHTTP
+// @Failure 400 {object} response.ResponseHTTP
+// @Router /api/v1/user/password [put]
+func (ac *AuthController) UpdatePassword(c *fiber.Ctx) error <span class="cov0" title="0">{
+        var data dto.UpdatePasswordRequest
+        if err := c.BodyParser(&amp;data); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">if data.Password != data.PasswordConfirm </span><span class="cov0" title="0">{
+                c.Status(400)
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "password do not match",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">cookie := c.Cookies("jwt")
+        applyJWT := util.ApplyJWTStruct{
+                JWT: &amp;util.JWTStruct{},
+        }
+        idStr, _ := applyJWT.JWT.ParseJwt(cookie)
+        id, _ := strconv.Atoi(idStr)
+        user := models.User{
+                Id: uint(id),
+        }
+        if err := ac.AuthService.SetPassword(&amp;user, data.Password); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">if err := ac.AuthService.PutPassword(&amp;user); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "Password updated successfully",
+                Data:    user,
+        })</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package controllers
+
+import (
+        "encoding/json"
+        "fmt"
+        "strings"
+        "templates/controllers/response"
+        "templates/models"
+        "templates/services"
+
+        "github.com/gofiber/fiber/v2"
+)
+
+type ComponentController struct {
+        ComponentService services.ComponentServiceInterface
+}
+
+func (cc *ComponentController) GetComponents(c *fiber.Ctx) error <span class="cov0" title="0">{
+        var components []models.Component
+        components, err := cc.ComponentService.GetComponents()
+        if err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusNotFound).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "Components not found" + err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+
+        <span class="cov0" title="0">var receivedData interface{}
+
+        // Parsear el cuerpo de la solicitud a la estructura
+        if err := c.BodyParser(&amp;receivedData); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "Invalid request data" + err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+
+        // Verificar que los datos han sido recibidos correctamente
+        // fmt.Printf("Received Data: %+v\n", receivedData)
+
+        <span class="cov0" title="0">for i, component := range components </span><span class="cov0" title="0">{
+                columns := strings.ReplaceAll(component.Columns, "'", "")
+                columns = strings.ReplaceAll(columns, "{", "")
+                columns = strings.ReplaceAll(columns, "}", "")
+                columnKeys := strings.Split(columns, ",")
+
+                dataExternMap := make(map[string]interface{})
+                data, _ := json.Marshal(receivedData)
+                json.Unmarshal(data, &amp;dataExternMap)
+
+                dataArray := []map[string]interface{}{}
+
+                newDataItem := make(map[string]interface{})
+
+                for _, key := range columnKeys </span><span class="cov0" title="0">{
+                        key = strings.TrimSpace(key)
+
+                        if value, exists := dataExternMap[key]; exists </span><span class="cov0" title="0">{
+                                // if key == "barcode" {
+                                //         barcodeImage, _ := generateBarcode(fmt.Sprintf("%v", value))
+                                //         newDataItem[key] = barcodeImage
+                                // } else {
+                                if key == "barcode" </span><span class="cov0" title="0">{
+                                        barcodeImage, _ := generateBarcode(fmt.Sprintf("%v", value))
+                                        newDataItem[key] = barcodeImage
+                                }</span> else<span class="cov0" title="0"> {
+                                        newDataItem[key] = fmt.Sprintf("%v", value)
+                                }</span>
+                        }
+                }
+                <span class="cov0" title="0">dataArray = append(dataArray, newDataItem)
+
+                jsonData, err := json.Marshal(dataArray)
+                if err != nil </span><span class="cov0" title="0">{
+                        fmt.Println("error mashalling data array: ", err)
+                        continue</span>
+                }
+                <span class="cov0" title="0">components[i].Data = jsonData</span>
+        }
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "success",
+                Data:    components,
+        })</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package controllers
+
+import (
+        "strconv"
+        "templates/controllers/response"
+        "templates/models"
+        "templates/services"
+
+        "github.com/gofiber/fiber/v2"
+)
+
+type DimensionController struct {
+        DimensionService services.DimensionServiceInterface
+}
+
+func (dc *DimensionController) AllDimension(c *fiber.Ctx) error <span class="cov0" title="0">{
+        allDimension, err := dc.DimensionService.GetAllDimension()
+        if err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusNotFound).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "success",
+                Data:    allDimension,
+        })</span>
+}
+
+func (dc *DimensionController) GetDimension(c *fiber.Ctx) error <span class="cov0" title="0">{
+        id, _ := strconv.Atoi(c.Params("id"))
+        var dimension models.Dimension
+        GetDimension, err := dc.DimensionService.GetDimensionById(&amp;dimension, uint(id))
+        if err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusNotFound).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "success",
+                Data:    GetDimension,
+        })</span>
+}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package controllers
+
+import (
+        "bytes"
+        "encoding/json"
+        "fmt"
+        "io/ioutil"
+        "log"
+        "net/http"
+        mydata "templates/controllers/data"
+
+        "github.com/gofiber/fiber/v2"
+)
+
+func CatalogItem(c *fiber.Ctx) (mydata.Catalogs, error) <span class="cov0" title="0">{
+        templateID := c.Params("id")
+        fmt.Println("=============================\n", templateID)
+        requestBody := map[string]interface{}{
+                "config": map[string]interface{}{
+                        "populate_data": false,
+                        "page":          1,
+                        "rows":          15,
+                        "sort_field":    []interface{}{},
+                },
+                "filter": map[string]interface{}{
+                        "product_id": map[string]interface{}{
+                                "match_mode": "lte",
+                                "value":      "232",
+                        },
+                        "account_id": map[string]interface{}{
+                                "match_mode": "in",
+                                "value":      "",
+                        },
+                        "sku": map[string]interface{}{
+                                "match_mode": "contains",
+                                "value":      "BERLIN-5",
+                        },
+                },
+        }
+
+        // Serializa el cuerpo a JSON
+        jsonBody, err := json.Marshal(requestBody)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Fatalf("Error al serializar el cuerpo: %v", err)
+        }</span>
+
+        // Configura la petición HTTP
+        <span class="cov0" title="0">url := "https://edge01.shipedge.com/edge/catalog/list"
+        req, err := http.NewRequest("POST", url, bytes.NewBuffer(jsonBody))
+        if err != nil </span><span class="cov0" title="0">{
+                log.Fatalf("Error al crear la petición HTTP: %v", err)
+        }</span>
+
+        <span class="cov0" title="0">req.Header.Set("Content-Type", "application/json")
+        req.Header.Set("Cookie", "access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBfdHlwZSI6MSwicmwiOiJTVVBFUl9BRE1JTiIsImV4cCI6MTc1MTM4MjU2MywianRpIjoiNjcifQ.ZGsXiWkEaIgpJn9j-m1BG1kdz_UzG-Y1ZZiB9uSjjwk")
+
+        // Realiza la petición HTTP
+        client := &amp;http.Client{}
+        resp, err := client.Do(req)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Fatalf("Error al realizar la petición: %v", err)
+        }</span>
+        <span class="cov0" title="0">defer resp.Body.Close()
+
+        // Lee la respuesta
+        var responseData struct { // Declare responseData with the appropriate structure
+                Data     []mydata.Catalogs `json:"data"`
+                Accounts interface{}       `json:"accounts"`
+                Page     int               `json:"page"`
+                Total    int               `json:"total"`
+                Rows     int               `json:"rows"`
+        }
+        body, err := ioutil.ReadAll(resp.Body) // Read the body into a byte slice
+        if err != nil </span><span class="cov0" title="0">{
+                log.Fatalf("Error al leer la respuesta: %v", err)
+        }</span>
+        <span class="cov0" title="0">defer resp.Body.Close() // Ensure the body is closed after reading
+
+        err = json.Unmarshal(body, &amp;responseData) // Unmarshal the body into responseData
+        if err != nil </span><span class="cov0" title="0">{
+                log.Fatalf("Error al deserializar la respuesta: %v", err)
+        }</span>
+
+        <span class="cov0" title="0">fmt.Println(responseData)
+
+        // var responseData map[string][]mydata.CatalogResponse
+        // // var responseData map[string]interface{}
+        // err = json.Unmarshal(body, &amp;responseData) // Unmarshal the body into responseData
+        // if err != nil {
+        //         return nil, fmt.Errorf("error al deserializar la respuesta: %v", err)
+        // }
+        // Decodifica la respuesta JSON
+
+        return responseData.Data[0], nil</span> // Return the data field from the response
+
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package controllers
+
+import (
+        "fmt"
+        "path/filepath"
+        "strconv"
+        "strings"
+        "templates/controllers/response"
+        "templates/middlewares"
+        "templates/models"
+        "templates/services"
+
+        "github.com/gofiber/fiber/v2"
+)
+
+type ImageController struct {
+        ImageService services.ImageServiceInterface
+}
+
+func (ic *ImageController) AllImages(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "images")
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        page, _ := strconv.Atoi(c.Query("page", "1"))
+        images := ic.ImageService.GetImages(page, userId)
+        // return c.JSON(images)
+        return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "Images retrieved successfully",
+                Data:    images,
+        })</span>
+}
+
+func (ic *ImageController) Upload(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "images")
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        name := c.FormValue("name")
+        if name == "" </span><span class="cov0" title="0">{
+                // return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+                //         "error": "the name field is required",
+                // })
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "the name field is required",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">var existingImage models.Image
+        if _, err := ic.ImageService.GetByName(&amp;existingImage, name); err != nil </span><span class="cov0" title="0">{
+                // return c.Status(fiber.StatusConflict).JSON(fiber.Map{
+                //         "error": "an image with this `name` already exists",
+                // })
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "an image with this `name` already exists",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">file, err := c.FormFile("image")
+        if err != nil </span><span class="cov0" title="0">{
+                // return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+                //         "error": "the image field is required",
+                // })
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "the image field is required",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">filename := filepath.Base(file.Filename)
+        if _, err := ic.ImageService.GetImage(&amp;existingImage, filename); err == nil </span><span class="cov0" title="0">{
+                // return c.Status(fiber.StatusConflict).JSON(fiber.Map{
+                //         "error": "an image with this `filename` already exists",
+                // })
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "an image with this `filename` already exists",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">if err := ic.ImageService.SaveImage("assets/imgs/%s", filename, file, c); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">warehouseIdStr := c.FormValue("warehouse_id")
+        warehouseId, _ := strconv.Atoi(warehouseIdStr)
+        image := models.Image{
+                Name:        name,
+                Image:       filename,
+                WarehouseID: uint(warehouseId),
+        }
+        warehouse := models.Warehouse{}
+        if err := ic.ImageService.VerifyWarehouseById(&amp;warehouse, uint(warehouseId)); err != nil </span><span class="cov0" title="0">{
+                // return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+                //         "error": "the warehouse does not exist",
+                // })
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "the warehouse does not exist",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">if err := ic.ImageService.PostImage(&amp;image); err != nil </span><span class="cov0" title="0">{
+                // return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+                //         "error": "could not save image data to the database",
+                // })
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "could not save image data to the database",
+                        Data:    nil,
+                })
+        }</span>
+        // return c.JSON(fiber.Map{
+        //         "message": "image uploaded successfully",
+        //         "image":   image,
+        // })
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "image uploaded successfully",
+                Data:    image,
+        })</span>
+}
+
+func (ic *ImageController) GetImage(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "images")
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        name := strings.ToUpper(c.Query("name"))
+        var image []models.Image
+        if err := ic.ImageService.GetLikeName(&amp;image, name); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        // return c.JSON(image)
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "Image retrieved successfully",
+                Data:    image,
+        })</span>
+}
+
+func (ic *ImageController) DeleteImage(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "images")
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        id, _ := strconv.Atoi(c.Params("id"))
+        if err := ic.ImageService.VerifyWarehouseImageById(uint(id)); err != nil </span><span class="cov0" title="0">{
+                // return c.Status(fiber.StatusConflict).JSON(fiber.Map{
+                //         "error": "the warehouse does not exist",
+                // })
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "the warehouse does not exist",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">image := models.Image{}
+        img, err := ic.ImageService.GetById(&amp;image, uint(id))
+        if err != nil </span><span class="cov0" title="0">{
+                // return c.Status(fiber.StatusConflict).JSON(fiber.Map{
+                //         "error": "an image with this filename already exists",
+                // })
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "an image with this filename already exists",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">if err := ic.ImageService.RemoveImage(img.Image, "assets/imgs"); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">if err := ic.ImageService.DeleteImage(&amp;image); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">return nil</span>
+}
+
+func (ic *ImageController) UpdateImage(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "images")
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        name := c.FormValue("name")
+        if name == "" </span><span class="cov0" title="0">{
+                // return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+                //         "error": "the `name` field is required",
+                // })
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "the `name` field is required",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">var existingImage models.Image
+        if _, err := ic.ImageService.GetByName(&amp;existingImage, name); err != nil </span><span class="cov0" title="0">{
+                // return c.Status(fiber.StatusConflict).JSON(fiber.Map{
+                //         "error": "an image with this `name` already exists",
+                // })
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "an image with this `name` already exists",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">file, err := c.FormFile("image")
+        if err != nil </span><span class="cov0" title="0">{
+                // return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+                //         "error": "the image field is required",
+                // })
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "the image field is required",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">filename := filepath.Base(file.Filename)
+        if _, err := ic.ImageService.GetImage(&amp;existingImage, filename); err == nil </span><span class="cov0" title="0">{
+                // return c.Status(fiber.StatusConflict).JSON(fiber.Map{
+                //         "error": "an image with this `filename` already exists",
+                // })
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "an image with this `filename` already exists",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">id, _ := strconv.Atoi(c.Params("id"))
+        if err := ic.ImageService.VerifyWarehouseImageById(uint(id)); err != nil </span><span class="cov0" title="0">{
+                // return c.Status(fiber.StatusConflict).JSON(fiber.Map{
+                //         "error": "the warehouse does not exist",
+                // })
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "the warehouse does not exist",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">image := models.Image{
+                Id:    uint(id),
+                Image: filename,
+        }
+        img, err := ic.ImageService.GetById(&amp;image, uint(id))
+        if err != nil </span><span class="cov0" title="0">{
+                // return c.Status(fiber.StatusConflict).JSON(fiber.Map{
+                //         "error": "an image with this filename already exists",
+                // })
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "an image with this filename already exists",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">if err := ic.ImageService.RemoveImage(img.Image, "assets/imgs"); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">if err := c.BodyParser(&amp;image); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">if err := ic.ImageService.SaveImage("assets/imgs/%s", filename, file, c); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">imageData := models.Image{
+                Id:    uint(id),
+                Name:  name,
+                Image: filename,
+        }
+        if err := ic.ImageService.PutImage(&amp;imageData); err != nil </span><span class="cov0" title="0">{
+                // return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+                //         "error": "could not update image",
+                // })
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "could not update image",
+                        Data:    nil,
+                })
+        }</span>
+        // return c.JSON(fiber.Map{
+        //         "message": "image updated successfully",
+        //         "data":    imageData,
+        // })
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "image updated successfully",
+                Data:    imageData,
+        })</span>
+}
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package controllers
+
+import (
+        "templates/controllers/response"
+        "templates/services"
+
+        "github.com/gofiber/fiber/v2"
+)
+
+type PermissionsController struct {
+        Service services.PermissionsServiceInterface
+}
+
+func (p *PermissionsController) AllPermissions(c *fiber.Ctx) error <span class="cov0" title="0">{
+        permissions, err := p.Service.GetAllPermissions()
+        if err != nil </span><span class="cov0" title="0">{
+                // return c.Status(500).JSON(fiber.Map{"error": "Error retrieving permissions"})
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "Error retrieving permissions",
+                        Data:    nil,
+                })
+        }</span>
+        // return c.JSON(permissions)
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "Permissions retrieved successfully",
+                Data:    permissions,
+        })</span>
+}
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package controllers
+
+import (
+        "fmt"
+        "templates/services"
+)
+
+func GetComputers(apiKey string) (string, error) <span class="cov0" title="0">{
+        computerInformation := &amp;services.ComputerInformactionStruct{
+                ConfigStruct: services.ConfigStruct{
+                        Url:    "https://api.printnode.com",
+                        Page:   "computers",
+                        ApiKey: apiKey,
+                        Method: "GET",
+                },
+        }
+
+        applyComputerInformation := &amp;services.ApplyComputerInformationStruct{
+                ComputerInformation: computerInformation,
+        }
+
+        response, err := applyComputerInformation.GetComputerInformation()
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("error processing %v", err)
+        }</span>
+
+        <span class="cov0" title="0">return string(response), nil</span>
+}
+
+func GetComputersComputerSet(apiKey string, computerSet string) (string, error) <span class="cov0" title="0">{
+        computerSets := &amp;services.ComputerSetStruct{
+                ConfigStruct: services.ConfigStruct{
+                        Url:    "https://api.printnode.com",
+                        Page:   "computers",
+                        ApiKey: apiKey,
+                        Method: "GET",
+                },
+                ComputerSet: computerSet,
+        }
+
+        applyComputerSet := &amp;services.ApplyComputerSetStruct{
+                ComputerSet: computerSets,
+        }
+
+        response, err := applyComputerSet.GetComputerSet()
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("error processing %v", err)
+        }</span>
+
+        <span class="cov0" title="0">return string(response), nil</span>
+}
+
+func GetPrinters(apiKey string) (string, error) <span class="cov0" title="0">{
+        getPrinters := &amp;services.GetPrintersStruct{
+                ConfigStruct: services.ConfigStruct{
+                        Url:    "https://api.printnode.com",
+                        Page:   "printers",
+                        ApiKey: apiKey,
+                        Method: "GET",
+                },
+        }
+
+        applyGetPrinters := &amp;services.ApplyGetPrintersStruct{
+                GetPrinter: getPrinters,
+        }
+
+        response, err := applyGetPrinters.GetPrinters()
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("error processing %v", err)
+        }</span>
+
+        <span class="cov0" title="0">return string(response), nil</span>
+}
+
+func GetPrintersPrinterSet(apiKey string, printerSet string) (string, error) <span class="cov0" title="0">{
+        getPrinterSet := &amp;services.GetPrintersSetStruct{
+                ConfigStruct: services.ConfigStruct{
+                        Url:    "https://api.printnode.com",
+                        Page:   "printers",
+                        ApiKey: apiKey,
+                        Method: "GET",
+                },
+                PrinterSet: printerSet,
+        }
+
+        applyGetPrintersSet := &amp;services.ApplyGetPrintersSetStruct{
+                GetPrinterSet: getPrinterSet,
+        }
+
+        response, err := applyGetPrintersSet.GetPrintersSet()
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("error processing %v", err)
+        }</span>
+
+        <span class="cov0" title="0">return string(response), nil</span>
+}
+
+func GetComputersComputerSetPrinters(apiKey string, computerSet string, printers string) (string, error) <span class="cov0" title="0">{
+        getComputersSetPrinters := &amp;services.GetComputersSetPrintersStruct{
+                ConfigStruct: services.ConfigStruct{
+                        Url:    "https://api.printnode.com",
+                        Page:   "computers",
+                        ApiKey: apiKey,
+                        Method: "GET",
+                },
+                ComputerSet: computerSet,
+                Printers:    printers,
+        }
+
+        applyGetComputerSetPrinters := &amp;services.ApplyGetComputersSetPrintersStruct{
+                GetComputerSetPrinters: getComputersSetPrinters,
+        }
+
+        response, err := applyGetComputerSetPrinters.GetComputersSetPrinters()
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("error processing %v", err)
+        }</span>
+
+        <span class="cov0" title="0">return string(response), nil</span>
+}
+
+func GetPrintJobs(apiKey string) (string, error) <span class="cov0" title="0">{
+        getPrinterJobs := &amp;services.GetPrintJobsStruct{
+                ConfigStruct: services.ConfigStruct{
+                        Url:    "https://api.printnode.com",
+                        Page:   "printjobs",
+                        ApiKey: apiKey,
+                        Method: "GET",
+                },
+        }
+
+        applyGetPrinterJobs := &amp;services.ApplyGetPrintJobsStruct{
+                GetPrintJob: getPrinterJobs,
+        }
+
+        response, err := applyGetPrinterJobs.GetPrintJobs()
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("error processing %v", err)
+        }</span>
+
+        <span class="cov0" title="0">return string(response), nil</span>
+}
+
+type OptionsStruct struct {
+        PrinterId   string
+        Title       string
+        ContentType string
+        Content     string
+        Copies      int
+        Source      string
+}
+
+func PostPrintJobs(apiKey string, option OptionsStruct) (string, error) <span class="cov0" title="0">{
+        postPrintJob := &amp;services.PostPrintJobsStruct{
+                ConfigStruct: services.ConfigStruct{
+                        Url:    "https://api.printnode.com",
+                        Page:   "printjobs",
+                        ApiKey: apiKey,
+                        Method: "POST",
+                },
+        }
+
+        applyPostPrintJob := &amp;services.ApplyPostPrintJobsStruct{
+                PostPrintJob: postPrintJob,
+        }
+
+        job := services.PrintJobStruct{
+                PrinterId:   option.PrinterId,
+                Title:       option.Title,
+                ContentType: option.ContentType,
+                Content:     option.Content,
+                Copies:      option.Copies,
+                Source:      option.Source,
+        }
+
+        response, err := applyPostPrintJob.PostPrintJobs(job)
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("error processing %v", err)
+        }</span>
+
+        <span class="cov0" title="0">return string(response), nil</span>
+}
+
+func GetPrintJobsPrintJobSet(apiKey string, printeJobSet string) (string, error) <span class="cov0" title="0">{
+        getPrintJobsPrintJobSet := &amp;services.GetPrintJobsSetStruct{
+                ConfigStruct: services.ConfigStruct{
+                        Url:    "https://api.printnode.com",
+                        Page:   "printjobs",
+                        ApiKey: apiKey,
+                        Method: "GET",
+                },
+                PrinteJobSet: printeJobSet,
+        }
+
+        applyGetPrintJobsPrintJobSet := &amp;services.ApplyGetPrintJobsSetStruct{
+                GetPrintJobsSeti: getPrintJobsPrintJobSet,
+        }
+
+        response, err := applyGetPrintJobsPrintJobSet.GetPrintJobsSet()
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("error processing %v", err)
+        }</span>
+
+        <span class="cov0" title="0">return string(response), nil</span>
+}
+
+func GetPrintersPrinterSetPrintJobs(apiKey string, printerSet string, printJobs string) (string, error) <span class="cov0" title="0">{
+        getPrinterSetPrintJobs := &amp;services.GetPrinterSetPrintJobsStruct{
+                ConfigStruct: services.ConfigStruct{
+                        Url:    "https://api.printnode.com",
+                        Page:   "printers",
+                        ApiKey: apiKey,
+                        Method: "GET",
+                },
+                PrinterSet: printerSet,
+                PrintJobs:  printJobs,
+        }
+
+        applyGetPrinterSetPrintJobs := &amp;services.ApplyGetPrinterSetPrintJobsStruct{
+                GetPrinterSetPrintJob: getPrinterSetPrintJobs,
+        }
+
+        response, err := applyGetPrinterSetPrintJobs.GetPrinterSetPrintJobs()
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("error processing %v", err)
+        }</span>
+
+        <span class="cov0" title="0">return string(response), nil</span>
+}
+
+func GetPrintersPrinterSetPrintJobsPrintJobSet(apiKey string, printerSer string, printJobs string, printJobSet string) (string, error) <span class="cov0" title="0">{
+        getPrinterSetPrinterJobsPrintJobSet := &amp;services.GetPrinterSetPrinterJobsPrinterJobSetStruct{
+                ConfigStruct: services.ConfigStruct{
+                        Url:    "https://api.printnode.com",
+                        Page:   "printers",
+                        ApiKey: apiKey,
+                        Method: "GET",
+                },
+                PrinterSet:  printerSer,
+                PrintJobs:   printJobs,
+                PrintJobSet: printJobSet,
+        }
+
+        applyGetPrinterSetPrinterJobsPrintJobSet := &amp;services.ApplyGetPrinterSetPrinterJobsPrinterJobSetStruct{
+                GetPrinterSetPrinterJobPrintJobSet: getPrinterSetPrinterJobsPrintJobSet,
+        }
+
+        response, err := applyGetPrinterSetPrinterJobsPrintJobSet.GetPrinterSetPrinterJobsPrintJobSet()
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("error processing %v", err)
+        }</span>
+
+        <span class="cov0" title="0">return string(response), nil</span>
+}
+
+func GetPrintJobsStates(apiKey string, states string) (string, error) <span class="cov0" title="0">{
+        getPrintJobsStates := &amp;services.GetPrintJobsStatesStruct{
+                ConfigStruct: services.ConfigStruct{
+                        Url:    "https://api.printnode.com",
+                        Page:   "printjobs",
+                        ApiKey: apiKey,
+                        Method: "GET",
+                },
+                States: states,
+        }
+
+        applyGetPrintJobsStates := &amp;services.ApplyGetPrintJobsStatesStruct{
+                GetPrintJobsState: getPrintJobsStates,
+        }
+
+        response, err := applyGetPrintJobsStates.GetPrintJobsStates()
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("error processing %v", err)
+        }</span>
+
+        <span class="cov0" title="0">return string(response), nil</span>
+}
+
+func GetPrintJobsPrintJobSetStates(apiKey string, printJobSet string, states string) (string, error) <span class="cov0" title="0">{
+        getPrintJobsPrintJobSetStates := &amp;services.GetPrintJobsPrintJobSetStatesStruct{
+                ConfigStruct: services.ConfigStruct{
+                        Url:    "https://api.printnode.com",
+                        Page:   "printjobs",
+                        ApiKey: apiKey,
+                        Method: "GET",
+                },
+                PrintJobSet: printJobSet,
+                States:      states,
+        }
+
+        applyGetPrintJobsPrintJobSetStates := &amp;services.ApplyGetPrintJobsPrintJobSetStatesStruct{
+                GetPrintJobsPrintJobSetState: getPrintJobsPrintJobSetStates,
+        }
+
+        response, err := applyGetPrintJobsPrintJobSetStates.GetPrintJobsPrintJobSetStates()
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("error processing %v", err)
+        }</span>
+
+        <span class="cov0" title="0">return string(response), nil</span>
+}
+
+func GetComputerComputerIdScales(apiKey string, computerId string, scales string) (string, error) <span class="cov0" title="0">{
+        getComputerComputerIdScales := &amp;services.GetComputerComputerIdScalesStruct{
+                ConfigStruct: services.ConfigStruct{
+                        Url:    "https://api.printnode.com",
+                        Page:   "computer",
+                        ApiKey: apiKey,
+                        Method: "GET",
+                },
+                ComputerId: computerId,
+                Scales:     scales,
+        }
+
+        applyGetComputerComputerIdScales := &amp;services.ApplyGetComputerComputerIdScalesStruct{
+                GetComputerComputerIdScale: getComputerComputerIdScales,
+        }
+
+        response, err := applyGetComputerComputerIdScales.GetComputerComputerIdScales()
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("error processing %v", err)
+        }</span>
+
+        <span class="cov0" title="0">return string(response), nil</span>
+}
+
+func GetComputerComputerIdScalesDeviceName(apiKey string, computerId string, scales string, deviceName string) (string, error) <span class="cov0" title="0">{
+        getComputerComputerIdCalesDeviceName := &amp;services.GetComputerComputerIdScalesDeviceNameStruct{
+                ConfigStruct: services.ConfigStruct{
+                        Url:    "https://api.printnode.com",
+                        Page:   "computer",
+                        ApiKey: apiKey,
+                        Method: "GET",
+                },
+                ComputerId: computerId,
+                Scales:     scales,
+                DeviceName: deviceName,
+        }
+
+        applyGetComputerComputerIdScalesDeviceName := &amp;services.ApplyGetComputerComputerIdScalesDeviceNameStruct{
+                GetComputerComputerIdScaleDeviceName: getComputerComputerIdCalesDeviceName,
+        }
+
+        response, err := applyGetComputerComputerIdScalesDeviceName.GetComputerComputerIdScalesDeviceName()
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("error processing %v", err)
+        }</span>
+
+        <span class="cov0" title="0">return string(response), nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package controllers
+
+import (
+        "fmt"
+        "strconv"
+        "templates/controllers/response"
+        "templates/middlewares"
+        "templates/models"
+        "templates/services"
+
+        "github.com/gofiber/fiber/v2"
+)
+
+type RoleController struct {
+        RoleService services.RoleServiceInterface
+}
+
+func (rc *RoleController) AllRoles(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "roles")
+        if err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        roles, err := rc.RoleService.GetRoles()
+        if err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "Roles retrieved successfully",
+                Data:    roles,
+        })</span>
+}
+
+func (rc *RoleController) CreateRole(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "roles")
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        var roleDto fiber.Map
+        if err := c.BodyParser(&amp;roleDto); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">list := roleDto["permissions"].([]interface{})
+        permissions := make([]models.Permission, len(list))
+        for i, permissionsId := range list </span><span class="cov0" title="0">{
+                id, _ := strconv.Atoi(permissionsId.(string))
+                permissions[i] = models.Permission{
+                        Id: uint(id),
+                }
+        }</span>
+        <span class="cov0" title="0">role := models.Role{
+                Name:        roleDto["name"].(string),
+                Permissions: permissions,
+        }
+        if _, err := rc.RoleService.PostRole(&amp;role); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        // return c.JSON(&amp;role)
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "Role created successfully",
+                Data:    &amp;role,
+        })</span>
+}
+
+func (rc *RoleController) GetRole(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "roles")
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        id, _ := strconv.Atoi(c.Params("id"))
+        role := models.Role{
+                Id: uint(id),
+        }
+        if _, err := rc.RoleService.GetPermissionsRole(&amp;role); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        // return c.JSON(role)
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "Role retrieved successfully",
+                Data:    &amp;role,
+        })</span>
+}
+
+func (rc *RoleController) UpdateRole(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "roles")
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        id, _ := strconv.Atoi(c.Params("id"))
+        var roleDto fiber.Map
+        if err := c.BodyParser(&amp;roleDto); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">list := roleDto["permissions"].([]interface{})
+        permissions := make([]models.Permission, len(list))
+        for i, permissionsId := range list </span><span class="cov0" title="0">{
+                id, _ := strconv.Atoi(permissionsId.(string))
+                permissions[i] = models.Permission{
+                        Id: uint(id),
+                }
+        }</span>
+        <span class="cov0" title="0">roleToDelete := models.Role{}
+        if err := rc.RoleService.DeleteRolById(&amp;roleToDelete, uint(id)); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">role := models.Role{
+                Id:          uint(id),
+                Name:        roleDto["name"].(string),
+                Permissions: permissions,
+        }
+        if err := rc.RoleService.PutRole(&amp;role); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        // return c.JSON(role)
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "Role updated successfully",
+                Data:    &amp;role,
+        })</span>
+}
+
+func (rc *RoleController) DeleteRole(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "roles")
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        id, _ := strconv.Atoi(c.Params("id"))
+        role := models.Role{
+                Id: uint(id),
+        }
+        if err := rc.RoleService.DeleteRole(&amp;role); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">return nil</span>
+}
+
+func (rc *RoleController) RestoreRole(c *fiber.Ctx) error <span class="cov0" title="0">{
+        id, _ := strconv.Atoi(c.Params("id"))
+        role := models.Role{
+                Id: uint(id),
+        }
+        if err := rc.RoleService.RestoreRole(&amp;role, uint(id)); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package controllers
+
+import (
+        "bytes"
+        "encoding/base64"
+        "encoding/json"
+        "errors"
+        "fmt"
+        "image/jpeg"
+        "log"
+        "os"
+        "os/exec"
+        "path/filepath"
+        "regexp"
+        "strings"
+        "templates/controllers/response"
+        "templates/database"
+        "templates/models"
+        core "templates/models/shared"
+        "templates/services"
+
+        "github.com/boombuler/barcode"
+        "github.com/boombuler/barcode/code128"
+        "github.com/gofiber/fiber/v2"
+        "github.com/gofiber/template/django/v3"
+        "gorm.io/gorm"
+)
+
+type TemplateController struct {
+        TemplateService services.TemplateServiceInterface
+}
+
+func InitTemplateEngine() *django.Engine <span class="cov0" title="0">{
+        // Crear una nueva instancia del motor de templates
+        engine := django.New("./templates", ".html")
+
+        // Configuraciones opcionales
+        engine.Reload(true) // Recargar templates en cada petición (útil en desarrollo)
+        engine.Debug(true)  // Modo debug
+
+        return engine
+}</span>
+func (tc *TemplateController) PostTemplates(c *fiber.Ctx) error <span class="cov0" title="0">{
+        var filter core.FilterRequestModel
+        if err := c.BodyParser(&amp;filter); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "Invalid input",
+                })
+        }</span>
+
+        <span class="cov0" title="0">responseData, err := tc.TemplateService.GetDatatable(&amp;filter)
+        if err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusInternalServerError).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                })
+        }</span>
+
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "success",
+                Data:    responseData,
+        })</span>
+}
+
+func (tc *TemplateController) GetTemplates(c *fiber.Ctx) error <span class="cov0" title="0">{
+        var template *[]models.Template
+        // if err := database.DB.Find(&amp;template).Error; err != nil {
+        template, err := tc.TemplateService.GetAllTemplates()
+        if err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusNotFound).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "Template not found." + err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "success",
+                Data:    template,
+        })</span>
+}
+func (tc *TemplateController) GetTemplateAntes(c *fiber.Ctx) error <span class="cov0" title="0">{
+        name := c.Params("name")
+
+        var template *models.Template
+        template, err := tc.TemplateService.GetTemplateByName(name)
+        // if err := database.DB.Debug().Where("name = ?", name).Find(&amp;template).Error; err != nil {
+        if err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusNotFound).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "Template not found." + err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "success",
+                Data:    template,
+        })</span>
+}
+func (tc *TemplateController) GetTemplate(c *fiber.Ctx) error <span class="cov0" title="0">{
+        name := c.Params("name")
+        var template *models.Template
+
+        template, err := tc.TemplateService.GetTemplateByName(name)
+        // Buscar un solo registro con First
+        if err != nil </span><span class="cov0" title="0">{
+                if errors.Is(err, gorm.ErrRecordNotFound) </span><span class="cov0" title="0">{
+                        // Si no se encuentra el registro, devolvemos un mensaje más claro
+                        // return c.Status(fiber.StatusNotFound).JSON(fiber.Map{
+                        //         "error":   "Template no encontrado",
+                        //         "message": fmt.Sprintf("No existe un template con el nombre '%s'", name),
+                        // })
+                        return c.JSON(response.ResponseHTTP{
+                                Success: true,
+                                Message: "success",
+                                Data:    nil,
+                        })
+                }</span>
+                <span class="cov0" title="0">fmt.Println(err)
+                // Otro tipo de error (problema en la consulta, conexión, etc.)
+                // return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+                //         "error":   "Error al buscar el template",
+                //         "message": err.Error(),
+                // })
+                return c.JSON(response.ResponseHTTP{
+                        Success: true,
+                        Message: "error",
+                        Data:    err.Error(),
+                })</span>
+        }
+
+        // Si todo está bien, devolver el template encontrado
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "success",
+                Data:    template,
+        })</span>
+}
+
+func (tc *TemplateController) TemplateSave(c *fiber.Ctx) error <span class="cov0" title="0">{
+        var template models.Template
+        if err := c.BodyParser(&amp;template); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+
+        <span class="cov0" title="0">err := tc.TemplateService.TemplateSave(&amp;template)
+        if err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusInternalServerError).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "Error saving template. " + err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">c.Status(fiber.StatusCreated)
+        return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "Template saved successfully",
+                Data:    template,
+        })</span>
+}
+
+// GetPdf genera un PDF desde una plantilla con datos
+//
+// @Summary Generar PDF
+// @Description Genera un archivo PDF basado en la plantilla y datos proporcionados
+// @Tag Templates
+// @Accept json
+// @Produce application/pdf
+// @Param data body dto.PdfRequest true "Datos del PDF, incluye nombre de plantilla y arreglo de data"
+// @Produce application/pdf
+// @Success 200 {string} file
+// @Failure 400 {object} map[string]string
+// @Failure 500 {object} map[string]string
+// @Router /api/v1/getPdf [post]
+func (tc *TemplateController) GetPdf(c *fiber.Ctx) error <span class="cov0" title="0">{
+        // Parse request body
+        var data map[string]interface{}
+        if err := c.BodyParser(&amp;data); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+                        "error": "Error parsing request body",
+                })
+        }</span>
+
+        <span class="cov0" title="0">var template *models.Template
+        template, err := tc.TemplateService.GetTemplateByName(data["name"].(string))
+        if err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusNotFound).JSON(fiber.Map{
+                        "error": "Template not found",
+                })
+        }</span>
+
+        // Asumiendo que 'template.Format' es un string JSON almacenado en la BD
+        <span class="cov0" title="0">jsonString := strings.ReplaceAll(template.Format, "'", `"`)
+
+        var formatData models.FormatPage
+
+        err = json.Unmarshal([]byte(jsonString), &amp;formatData)
+        if err != nil </span><span class="cov0" title="0">{
+                fmt.Println("Error al parsear el formato:", err)
+        }</span>
+        <span class="cov0" title="0">fmt.Println("formatData.Width: \n", formatData.Width)
+
+        // Crear directorio temporal para el template
+        tempDir, err := os.MkdirTemp("", "template_*")
+        if err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+                        "error": "Error creating temporary directory",
+                })
+        }</span>
+        <span class="cov0" title="0">defer os.RemoveAll(tempDir)
+        templatesDir := "./templates"
+
+        body := template.Body
+        re := regexp.MustCompile(`\{\{(.*?)\}\}`)
+        body = re.ReplaceAllStringFunc(body, func(s string) string </span><span class="cov0" title="0">{
+                return "{{item." + s[2:len(s)-2] + "}}"
+        }</span>)
+        // Crear archivo temporal para el template
+        <span class="cov0" title="0">templatePath := filepath.Join(templatesDir, "template.html")
+        if err := os.WriteFile(templatePath, []byte("{% extends \"templateBase.html\" %}{% block content %}&lt;div class=\"pages\"&gt;"+body+"&lt;/div&gt;{% endblock %}"), 0644); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+                        "error": "Error writing template file",
+                })
+        }</span>
+
+        // Inicializar el motor de templates
+        <span class="cov0" title="0">engine := django.New(templatesDir, ".html")
+
+        dataField, ok := data["data"].([]interface{})
+        if !ok </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+                        "error": "Invalid data format",
+                })
+        }</span>
+
+        <span class="cov0" title="0">for _, item := range dataField </span><span class="cov0" title="0">{
+                itemMap, ok := item.(map[string]interface{})
+                if !ok </span><span class="cov0" title="0">{
+                        continue</span>
+                }
+                <span class="cov0" title="0">barcode, err := generateBarcode(itemMap["barcode"].(string))
+                if err != nil </span><span class="cov0" title="0">{
+                        return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+                                "error": "Error generating barcode",
+                        })
+                }</span>
+                <span class="cov0" title="0">itemMap["barcode"] = barcode</span>
+        }
+
+        // fmt.Println("template", template)
+
+        // fmt.Println("template.WidthPage : ", template.WidthPage, "\ntemplate.HeightPage: ", template.HeightPage)
+        // fmt.Println("yyyyyyyyy \n ", formatData.WidthPage)
+
+        <span class="cov0" title="0">templateData := fiber.Map{"css": template.Style, "widthPage": formatData.Width, "heightPage": formatData.Height, "format": formatData.Format, "data": dataField}
+
+        fmt.Println(templateData["widthPage"])
+        // Renderizar el template
+        var buf bytes.Buffer
+        if err := engine.Render(&amp;buf, "template", templateData); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+                        "error": "Error rendering template " + err.Error(),
+                })
+        }</span>
+
+        // Crear archivo temporal para el HTML renderizado
+        <span class="cov0" title="0">tempHTMLFile, err := os.CreateTemp("", "*.html")
+        if err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+                        "error": "Error creating temporary HTML file",
+                })
+        }</span>
+        <span class="cov0" title="0">defer os.Remove(tempHTMLFile.Name())
+
+        // Escribir el HTML renderizado al archivo temporal
+        if _, err = tempHTMLFile.Write(buf.Bytes()); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+                        "error": "Error writing to temporary HTML file",
+                })
+        }</span>
+        <span class="cov0" title="0">tempHTMLFile.Close()
+
+        // Crear archivo temporal para el PDF
+        tempPDFFile, err := os.CreateTemp("", "*.pdf")
+        if err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+                        "error": "Error creating temporary PDF file",
+                })
+        }</span>
+        <span class="cov0" title="0">defer os.Remove(tempPDFFile.Name())
+
+        // Generar PDF usando weasyprint
+        cmd := exec.Command("weasyprint", tempHTMLFile.Name(), tempPDFFile.Name())
+        if err = cmd.Run(); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+                        "error": err,
+                })
+        }</span>
+
+        // Configurar headers de respuesta
+        <span class="cov0" title="0">c.Set("Content-Type", "application/pdf")
+        c.Set("Content-Disposition", "inline; filename=invoice.pdf")
+
+        // Enviar el archivo PDF
+        return c.SendFile(tempPDFFile.Name())</span>
+}
+
+func GetWidget(c *fiber.Ctx) error <span class="cov0" title="0">{
+        var widget models.Widget
+        if err := database.DB.Find(&amp;widget).Error; err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusNotFound).JSON(fiber.Map{
+                        "error": "Widgets not found",
+                })
+        }</span>
+        <span class="cov0" title="0">return c.JSON(widget)</span>
+}
+func generateBarcode(data string) (string, error) <span class="cov0" title="0">{
+        // Crear el código de barras (Code128)
+        barCode, err := code128.Encode(data)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Fatalf("Error al generar el código de barras: %v", err)
+                return "", err
+        }</span>
+
+        // Cambiar tamaño del código de barras
+        <span class="cov0" title="0">scaledBarCode, err := barcode.Scale(barCode, 500, 100) // Aumentar el ancho a 400px
+        if err != nil </span><span class="cov0" title="0">{
+                log.Fatalf("Error al escalar el código de barras: %v", err)
+                return "", err
+        }</span>
+
+        // Convertir a imagen PNG
+        <span class="cov0" title="0">var buf bytes.Buffer
+        if err := jpeg.Encode(&amp;buf, scaledBarCode, nil); err != nil </span><span class="cov0" title="0">{ // Use scaledBarCode directly
+                log.Fatalf("Error al codificar el código de barras a JPG: %v", err)
+                return "", err
+        }</span>
+
+        // Codificar a Base64
+        <span class="cov0" title="0">base64Image := base64.StdEncoding.EncodeToString(buf.Bytes())
+        return base64Image, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package controllers
+
+import (
+        "fmt"
+        "strconv"
+        "templates/controllers/response"
+        "templates/middlewares"
+        "templates/models"
+        "templates/services"
+
+        "github.com/gofiber/fiber/v2"
+)
+
+type UserController struct {
+        UserService services.UserServicesInterface
+}
+
+func (uc *UserController) AllUsers(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "users")
+        if err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        page, _ := strconv.Atoi(c.Query("page", "1"))
+        users := uc.UserService.GetUsers(page, userId)
+        return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "Users retrieved successfully",
+                Data:    users,
+        })</span>
+}
+
+func (uc *UserController) CreateUser(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "users")
+        if err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        var userDto fiber.Map
+        if err := c.BodyParser(&amp;userDto); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">list := userDto["applications"].([]interface{})
+        var listId = []int{}
+        applications := make([]models.Application, len(list))
+        for i, applicationsId := range list </span><span class="cov0" title="0">{
+                id, _ := strconv.Atoi(applicationsId.(string))
+                applications[i] = models.Application{
+                        Id: uint(id),
+                }
+                listId = append(listId, id)
+        }</span>
+        <span class="cov0" title="0">roleIdFloat, ok := userDto["role_id"].(float64)
+        if !ok </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "invalid role_id",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">roleId := uint(roleIdFloat)
+        if err := uc.UserService.VerifyApplicationExists(listId); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "some of the applications do not exist",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">user := models.User{
+                FirstName:    userDto["first_name"].(string),
+                LastName:     userDto["last_name"].(string),
+                Email:        userDto["email"].(string),
+                RoleId:       roleId,
+                Applications: applications,
+                Admins: []*models.User{
+                        {
+                                Id: uint(userId),
+                        },
+                },
+        }
+        if err := uc.UserService.PutPassword(&amp;user, "1234"); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">createUser, err := uc.UserService.PostUser(&amp;user)
+        if err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "User created successfully",
+                Data:    createUser,
+        })</span>
+}
+
+func (uc *UserController) GetUser(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "users")
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        id, _ := strconv.Atoi(c.Params("id"))
+        var user models.User
+        if _, err := uc.UserService.GetId(&amp;user, uint(id)); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "User retrieved successfully",
+                Data:    user,
+        })</span>
+}
+
+func (uc *UserController) UpdateUser(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "users")
+        if err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        id, _ := strconv.Atoi(c.Params("id"))
+        // var user models.User
+        var userDto fiber.Map
+        if err := c.BodyParser(&amp;userDto); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">list := userDto["applications"].([]interface{})
+        var listId = []int{}
+        applications := make([]models.Application, len(list))
+        for i, applicationsId := range list </span><span class="cov0" title="0">{
+                id, _ := strconv.Atoi(applicationsId.(string))
+                applications[i] = models.Application{
+                        Id: uint(id),
+                }
+                listId = append(listId, id)
+        }</span>
+        <span class="cov0" title="0">roleIdFloat, ok := userDto["role_id"].(float64)
+        if !ok </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "invalid role_id",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">roleId := uint(roleIdFloat)
+        if err := uc.UserService.VerifyApplicationExists(listId); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: "some of the applications do not exist",
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">user := models.User{
+                FirstName:    userDto["first_name"].(string),
+                LastName:     userDto["last_name"].(string),
+                Email:        userDto["email"].(string),
+                RoleId:       roleId,
+                Applications: applications,
+                // Admins: []*models.User{
+                //         {
+                //                 Id: uint(userId),
+                //         },
+                // },
+        }
+        fmt.Println(user)
+        if _, err := uc.UserService.PutUser(&amp;user, uint(id)); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        // if _, err := uc.UserService.PutUser(&amp;user, uint(id)); err != nil {
+        //         return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+        //                 Success: false,
+        //                 Message: err.Error(),
+        //                 Data:    nil,
+        //         })
+        // }
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "User updated successfully",
+                Data:    user,
+        })</span>
+}
+
+func (uc *UserController) DeleteUser(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "users")
+        if err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        id, _ := strconv.Atoi(c.Params("id"))
+        var user models.User
+        if _, err := uc.UserService.DeleteUser(&amp;user, uint(id)); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">return nil</span>
+}
+
+func (uc *UserController) RestoreUser(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "users")
+        if err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        id, _ := strconv.Atoi(c.Params("id"))
+        var user models.User
+        if err := uc.UserService.RestoreUser(&amp;user, uint(id)); err != nil </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package controllers
+
+import (
+        "fmt"
+        "strconv"
+        "templates/controllers/response"
+        "templates/middlewares"
+        "templates/models"
+        "templates/services"
+
+        "github.com/gofiber/fiber/v2"
+)
+
+type WarehouseController struct {
+        WarehouseService services.WarehouseServiceInterface
+}
+
+func (wc *WarehouseController) AllWarehouses(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "warehouses")
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        page, _ := strconv.Atoi(c.Query("page", "1"))
+        Limit, _ := strconv.Atoi(c.Query("limit", "15"))
+        search := c.Query("search", "")
+        name := c.Query("name", "")
+        sortBy := c.Query("sortBy", "created_at")
+        sortOrder := c.Query("sortOrder", "desc")
+        queryOptions := services.WarehousesOptions{
+                Page:      page,
+                Limit:     Limit,
+                Search:    search,
+                Name:      name,
+                SortBy:    sortBy,
+                SortOrder: sortOrder,
+        }
+        warehouses := wc.WarehouseService.GetWarehouses(queryOptions, userId)
+        // return c.JSON(warehouses)
+        return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "Warehouse retrieved successfully",
+                Data:    warehouses,
+        })</span>
+}
+
+func (wc *WarehouseController) CreateWarehouse(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "warehouses")
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        var warehouse models.Warehouse
+        if err := c.BodyParser(&amp;warehouse); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">createWarehouse, err := wc.WarehouseService.PostWarehouse(&amp;warehouse)
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        // return c.JSON(createWarehouse)
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "Warehouse created successfully",
+                Data:    createWarehouse,
+        })</span>
+}
+
+func (wc *WarehouseController) UpdateWarehouse(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "warehouses")
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        id, _ := strconv.Atoi(c.Params("id"))
+        var warehouse models.Warehouse
+        if err := c.BodyParser(&amp;warehouse); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">if _, err := wc.WarehouseService.PutWarehouse(&amp;warehouse, uint(id)); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        // return c.JSON(warehouse)
+        <span class="cov0" title="0">return c.JSON(response.ResponseHTTP{
+                Success: true,
+                Message: "Warehouse updated successfully",
+                Data:    warehouse,
+        })</span>
+}
+
+func (wc *WarehouseController) DeleteWarehouse(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "warehouses")
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        id, _ := strconv.Atoi(c.Params("id"))
+        var warehouse models.Warehouse
+        if _, err := wc.WarehouseService.DeleteWarehouse(&amp;warehouse, uint(id)); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">return nil</span>
+}
+
+func (wc *WarehouseController) RestoreWarehouse(c *fiber.Ctx) error <span class="cov0" title="0">{
+        applyAuthMiddleware := middlewares.ApplyIsAuthorizedStruct{
+                IsAuthorize: &amp;middlewares.IsAuthorizedStruct{},
+        }
+        userId, err := applyAuthMiddleware.IsAuthorized(c, "warehouses")
+        if err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">fmt.Println(userId)
+        id, _ := strconv.Atoi(c.Params("id"))
+        var warehouse models.Warehouse
+        if err := wc.WarehouseService.RestoreWarehouse(&amp;warehouse, uint(id)); err != nil </span><span class="cov0" title="0">{
+                // return err
+                return c.Status(fiber.StatusBadRequest).JSON(response.ResponseHTTP{
+                        Success: false,
+                        Message: err.Error(),
+                        Data:    nil,
+                })
+        }</span>
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>

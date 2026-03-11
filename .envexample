@@ -1,0 +1,30 @@
+DB_USER="user-db"
+DB_PASSWORD="password-db"
+DB_NAME="name-db"
+DB_HOST="host-db"
+DB_PORT=port-db
+
+API_VER="/api/v1/" # end point api with version
+API_KEYCLOAK="keycloak/" # end point keycloak
+
+HOST_FRONTEND="http://localhost:4200" # domain FrontEnd
+HOST_BACKEND="http://localhost:8080" # domain Backend
+
+URL_HOST_BACKEND="http://localhost:8080/api/v1/keycloak/callback" # end point backend keycloak
+
+#KeyCloak
+KEYCLOAK_URL="http://localhost:8081/" # domain KeyCloak
+KEYCLOAK_REALM="development" # realm KeyCloak
+
+KEYCLOAK_REALM_PUBLIC_KEY="MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxKY1TGd6DFbT9qxzoShgGGnmJZT+beohIR/6TU133DlCWnzNq+U87qXFQBjjAAKeyuEW7Fjoxy0BWLpZ9Uwia+9ktxO8DAfSL+Ba3m9veWkc4N+zu0Jbm9YZq5gLAHkcjpEypovKtu6XHhRJEUSNVhSr80mzTCkU9vZXGgRRtu2gTckwk/Fb6KCrKgIDsi0kIXuaFoJflK/c7GI9v/HpULKgnZeyii/nnC+qYTHiJXb1Nu9o2seqDawKYgkL7NK2ctxdwtL8TwogXeRREoVaSBA1IJK9HYqmEaJbGCzsV53QvnwbsGoa9ClWfNmrAeitTFUAVU0A+ZZhwsZBOXK5LwIDAQAB" # public key KeyCloak
+
+KEYCLOAK_CLIENT_ID="templateMaker" # client id KeyCloak
+KEYCLOAK_CLIENT_SECRET="1yDug3vUwVANF5xjAzZT8EiIhAMUiFob" # client secret KeyCloak
+
+KEYCLOAK_ADMIN_USER=admin # admin KeyCloak
+KEYCLOAK_ADMIN_PASSWORD=password # password admin KeyCloak
+
+EMAIL_SMTP_HOST="localhost" # smtp.gmail.com
+EMAIL_SMTP_PORT=1025 # port smtp
+EMAIL_USER= # email sender
+EMAIL_PASSWORD= # password email sender

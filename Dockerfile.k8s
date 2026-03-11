@@ -1,0 +1,56 @@
+ARG VERSION=dev
+ARG BUILD_TIME
+ARG GO_VERSION=1.24.6
+ARG PYTHON_VERSION=3.12
+
+FROM golang:${GO_VERSION}-bookworm AS builder
+
+WORKDIR /app
+
+COPY go.mod go.sum ./
+
+RUN go mod download && go mod verify
+
+COPY . .
+
+RUN mkdir -p docs && \
+    go install github.com/parvez3019/go-swagger3@latest && \
+    go-swagger3 \
+        --module-path . \
+        --output docs/oas.json \
+        --schema-without-pkg \
+        --generate-yaml true \
+        --yaml-output docs/oas.yaml || \
+    (echo '{"info": {"title": "Template Maker API", "version": "1.0"}, "paths": {}}' > docs/oas.json && \
+    echo 'info:\n  title: Template Maker API\n  version: "1.0"\npaths: {}' > docs/oas.yaml)
+
+RUN CGO_ENABLED=1 go build \
+    -ldflags="-X main.Version=${VERSION} -X main.BuildTime=${BUILD_TIME}" \
+    -o tm-backend main.go
+
+FROM python:${PYTHON_VERSION}-slim-trixie
+
+RUN apt-get update && apt-get install -y \
+    ca-certificates \
+    libffi-dev \
+    libharfbuzz-subset0 \
+    libharfbuzz0b \
+    libjpeg-dev \
+    libopenjp2-7-dev \
+    libpango-1.0-0 \
+    libpangoft2-1.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip3 install --no-cache-dir --break-system-packages weasyprint==66.0
+
+COPY --from=builder --chown=1001:1001 /app/tm-backend /app/tm-backend
+COPY --from=builder --chown=1001:1001 /app/templates /app/templates
+COPY --from=builder --chown=1001:1001 /app/docs /app/docs
+COPY --from=builder --chown=1001:1001 /app/cmd /app/cmd
+
+USER 1001:1001
+WORKDIR /app
+ENV HOME=/app
+
+CMD ["./tm-backend", "seed"]
+EXPOSE 8080

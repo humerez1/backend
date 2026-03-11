@@ -1,0 +1,141 @@
+[{
+    "Name": "Folio",
+    "Dimension": "{'width':8.5, 'height':13,'format':'in'}"
+},
+{
+    "Name": "Letter",
+    "Dimension": "{'width': 8.5, 'height':11,'format':'in'}"
+},
+{
+    "Name": "Ledger",
+    "Dimension": "{'width': 17, 'height':11,'format':'in'}"
+},
+{
+    "Name": "Letter Wide",
+    "Dimension": "{'width':11, 'height':8.5,'format':'in'}"
+},
+{
+    "Name": "Tabloid",
+    "Dimension": "{'width':11, 'height':17,'format':'in'}"
+},
+{
+    "Name": "Legal",
+    "Dimension": "{'width':8.5, 'height':14,'format':'in'}"
+},
+{
+    "Name": "Quarto",
+    "Dimension": "{'width':215, 'height':275,'format':'mm'}"
+},
+{
+    "Name": "Legal Wide",
+    "Dimension": "{'width':14, 'height':8.5,'format':'in'}"
+},
+{
+    "Name": "Short",
+    "Dimension": "{'width':8.5, 'height':10.5,'format':'in'}"
+},
+{
+    "Name": "A3",
+    "Dimension": "{'width':297, 'height':420,'format':'mm'}"
+},
+{
+    "Name": "Statement",
+    "Dimension": "{'width':5.5, 'height':8.5,'format':'in'}"
+},
+{
+    "Name": "A4",
+    "Dimension": "{'width':210, 'height':297,'format':'mm'}"
+},
+{
+    "Name": "Stationery",
+    "Dimension": "{'width':8, 'height':10,'format':'in'}"
+},
+{
+    "Name": "A4 Wide",
+    "Dimension": "{'width':297, 'height':210,'format':'mm'}"
+},
+{
+    "Name": "Narrow",
+    "Dimension": "{'width':10, 'height':14,'format':'in'}"
+},
+{
+    "Name": "A5",
+    "Dimension": "{'width':148, 'height':210,'format':'mm'}"
+},
+{
+    "Name": "Wide",
+    "Dimension": "{'width':14, 'height':11,'format':'in'}"
+},
+{
+    "Name": "B4",
+    "Dimension": "{'width':257, 'height':364,'format':'mm'}"
+},
+{
+    "Name": "1403W",
+    "Dimension": "{'width':13.5, 'height':11,'format':'in'}"
+},
+{
+    "Name": "B4 Wide",
+    "Dimension": "{'width':364, 'height':257,'format':'mm'}"
+},
+{
+    "Name": "1403WS",
+    "Dimension": "{'width':13.5, 'height':8.5,'format':'in'}"
+},
+{
+    "Name": "B5",
+    "Dimension": "{'width':182, 'height':257,'format':'mm'}"
+},
+{
+    "Name": "3800N",
+    "Dimension": "{'width':8.5, 'height':10,'format':'in'}"
+},
+{
+    "Name": "Euro Fanfold",
+    "Dimension": "{'width':250, 'height':340,'format':'mm'}"
+},
+{
+    "Name": "3800NS",
+    "Dimension": "{'width':11.5, 'height':7.5,'format':'in'}"
+},
+{
+    "Name": "Executive 1",
+    "Dimension": "{'width':7, 'height':10.5,'format':'in'}"
+},
+{
+    "Name": "3800W",
+    "Dimension": "{'width':13.5, 'height':10,'format':'in'}"
+},
+{
+    "Name": "Executive 2",
+    "Dimension": "{'width':7.25, 'height':10.5,'format':'in'}"
+},
+{
+    "Name": "3800WS",
+    "Dimension": "{'width':13.5, 'height':7.5,'format':'in'}"
+},
+{
+    "Name": "Executive 3",
+    "Dimension": "{'width':7.5, 'height':10.5,'format':'in'}"
+},
+{
+    "Name": "Cut Sheet",
+    "Dimension": "{'width':17, 'height':22,'format':'in'}"
+},
+{
+    "Name": "Pallet (V) 4 X 6",
+    "Dimension": "{'width':4, 'height':6,'format':'in'}"
+},
+{
+    "Name": "Pallet (H) 6 X 4",
+    "Dimension": "{'width':6, 'height':4,'format':'in'}"
+},
+{
+    "Name": "Pallet (Codigo de Barras) 2 X 1",
+    "Dimension": "{'width':2, 'height':1,'format':'in'}"
+},
+{
+    "Name": "Estateria 2 X 4",
+    "Dimension": "{'width':2, 'height':4,'format':'in'}"
+}
+]

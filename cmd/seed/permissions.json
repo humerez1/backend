@@ -1,0 +1,138 @@
+[
+    {
+		"id": 1,
+        "name": "view_users"
+    },
+    {
+		"id": 2,
+        "name": "create_users"
+    },
+    {
+		"id": 3,
+        "name": "edit_users"
+    },
+    {
+		"id": 4,
+        "name": "delete_users"
+    },
+    {
+		"id": 5,
+        "name": "view_roles"
+    },
+    {
+		"id": 6,
+        "name": "create_roles"
+    },
+    {
+		"id": 7,
+        "name": "edit_roles"
+    },
+    {
+		"id": 8,
+        "name": "delete_roles"
+    },
+    {
+		"id": 9,
+        "name": "view_templates"
+    },
+    {
+		"id": 10,
+        "name": "create_templates"
+    },
+    {
+		"id": 11,
+        "name": "edit_templates"
+    },
+    {
+		"id": 12,
+        "name": "delete_templates"
+    },
+    {
+		"id": 13,
+        "name": "view_components"
+    },
+    {
+		"id": 14,
+        "name": "create_components"
+    },
+    {
+		"id": 15,
+        "name": "edit_components"
+    },
+    {
+		"id": 16,
+        "name": "delete_components"
+    },
+	{
+		"id": 17,
+		"name": "view_warehouses"
+	},
+	{
+		"id": 18,
+		"name": "create_warehouses"
+	},
+	{
+		"id": 19,
+		"name": "create_warehouses"
+	},
+	{
+		"id": 20,
+		"name": "edit_warehouses"
+	},
+	{
+		"id": 21,
+		"name": "delete_warehouses"
+	},
+	{
+		"id": 22,
+		"name": "view_applications"
+	},
+	{
+		"id": 23,
+		"name": "create_applications"
+	},
+	{
+		"id": 24,
+		"name": "edit_applications"
+	},
+	{
+		"id": 25,
+		"name": "delete_applications"
+	},
+	{
+		"id": 26,
+		"name": "view_images"
+	},
+	{
+		"id": 27,
+		"name": "create_images"
+	},
+	{
+		"id": 28,
+		"name": "edit_images"
+	},
+	{
+		"id": 29,
+		"name": "delete_images"
+	},
+	{
+		"id": 30,
+        "name": "print"
+	},
+	{
+		"id": 31,
+		"name": "view_activityLogs"
+	},
+	{
+		"id": 32,
+		"name": "create_activityLogs"
+	},
+	{
+		"id": 33,
+		"name": "edit_activityLogs"
+	},
+	{
+		"id": 34,
+		"name": "delete_activityLogs"
+	}
+]

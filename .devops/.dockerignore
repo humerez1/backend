@@ -1,0 +1,37 @@
+# Binaries
+/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# VCS
+.git
+.gitignore
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+
+# Dependencies cache
+node_modules/
+
+# OS files
+.DS_Store
+
+# Local env/config
+.env
+.env.*
+
+# Build cache
+**/.cache/
+**/dist/
+**/build/
+
+# Not needed in image
+README.md
+**/*.md

@@ -1,0 +1,23 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:16
+    container_name: templates-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: templates
+      POSTGRES_PASSWORD: templates
+      POSTGRES_DB: templates
+    ports:
+      - "5432:5432"
+    volumes:
+      - templates_pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U templates -d templates"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  templates_pgdata:

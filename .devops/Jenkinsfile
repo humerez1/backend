@@ -1,0 +1,464 @@
+pipeline {
+  agent {
+    kubernetes {
+      yaml '''
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    app: tm-backend-ci
+spec:
+  containers:
+  - name: golang
+    image: golang:1.24.6-bookworm
+    command: ["cat"]
+    tty: true
+    env:
+    - name: GOPROXY
+      value: "https://proxy.golang.org,direct"
+    - name: GOSUMDB
+      value: "sum.golang.org"
+    - name: CGO_ENABLED
+      value: "1"
+  - name: sonar
+    image: sonarsource/sonar-scanner-cli:5.0.1
+    command: ["cat"]
+    tty: true
+    securityContext:
+      runAsUser: 0
+  - name: kaniko
+    image: gcr.io/kaniko-project/executor:v1.23.2-debug
+    imagePullPolicy: Always
+    command: ["/busybox/sh", "-c"]
+    args: ["tail -f /dev/null"]
+    tty: true
+'''
+    }
+  }
+
+  parameters {
+    choice(name: 'TARGET_ENV', choices: ['dev', 'staging', 'prod'], description: 'Entorno destino')
+    booleanParam(name: 'SKIP_SONAR', defaultValue: true, description: 'Saltar SonarQube')
+    booleanParam(name: 'SKIP_GITOPS', defaultValue: false, description: 'Saltar GitOps')
+    string(name: 'CUSTOM_TAG', defaultValue: '', description: 'Tag personalizado')
+  }
+
+  options {
+    timestamps()
+    buildDiscarder(logRotator(numToKeepStr: '25', daysToKeepStr: '30'))
+    disableConcurrentBuilds()
+    timeout(time: 20, unit: 'MINUTES')
+  }
+
+  environment {
+    DOCKERHUB_NS = 'i1pro'
+    IMAGE_NAME   = 'tm-backend'
+    IMAGE_REPO   = "docker.io/${DOCKERHUB_NS}/${IMAGE_NAME}"
+    IMAGE_REPO_VALUES = "${DOCKERHUB_NS}/${IMAGE_NAME}"
+    DOCKERHUB_CREDS = 'dockerhub'
+    GITOPS_REPO_URL    = 'https://gitlab.com/altacrest/GitOps.git'
+    GITOPS_BRANCH      = 'main'
+    GITOPS_VALUES_PATH = 'charts/templatemaker/backend/values.yaml'
+    GITOPS_CREDS       = 'gitlab-gitops-token'
+    SONAR_PROJECT_KEY = 'tm-backend'
+    SONAR_SOURCES     = '.'
+    SONAR_EXCLUSIONS  = '**/*_test.go,**/vendor/**,**/docs/**'
+    SONAR_HOST_URL    = 'http://sonarqube.jenkins.svc.cluster.local:9000'
+    GO_VERSION = '1.24.5'
+    CGO_ENABLED = '1'
+  }
+
+  stages {
+
+    stage('Checkout & Setup') {
+      steps {
+        script {
+          echo "CI Pipeline: Template Maker Backend"
+          echo "Target Environment: ${params.TARGET_ENV}"
+          echo "Skip SonarQube: ${params.SKIP_SONAR}"
+          echo "Skip GitOps: ${params.SKIP_GITOPS}"
+        }
+        
+        git url: 'https://gitlab.com/altacrest/templates.git', 
+            branch: 'develop', 
+            credentialsId: 'gitlab-gitops-token'
+        
+        script {
+          env.GIT_SHA = sh(returnStdout: true, script: 'git rev-parse --short=8 HEAD').trim()
+          env.GIT_TAG_EXACT = sh(returnStdout: true, script: 'git describe --tags --exact-match 2>/dev/null || true').trim()
+          env.COMMIT_MESSAGE = sh(returnStdout: true, script: 'git log -1 --pretty=format:"%s"').trim()
+          env.GIT_BRANCH = 'develop'
+          
+          def deployTag = ''
+          if (params.CUSTOM_TAG?.trim()) {
+            deployTag = params.CUSTOM_TAG.trim()
+          } else if (env.GIT_TAG_EXACT && env.GIT_TAG_EXACT ==~ /^v\d+\.\d+\.\d+$/) {
+            deployTag = env.GIT_TAG_EXACT
+          } else if (env.GIT_TAG_EXACT && env.GIT_TAG_EXACT ==~ /^v\d+\.\d+\.\d+-.+/) {
+            deployTag = env.GIT_TAG_EXACT
+          } else {
+            deployTag = "test-${params.TARGET_ENV}-${env.GIT_SHA}-${env.BUILD_NUMBER}"
+          }
+          
+          env.DEPLOY_TAG = deployTag
+          env.TARGET_ENV = params.TARGET_ENV
+          
+          echo """
+Build Configuration:
+  SHA: ${env.GIT_SHA}
+  Git Tag: ${env.GIT_TAG_EXACT ?: 'none'}
+  Deploy Tag: ${env.DEPLOY_TAG}
+  Target: ${env.TARGET_ENV}
+          """
+        }
+        
+        container('golang') {
+          sh '''
+            echo "Verificando proyecto..."
+            [ -f "go.mod" ] && echo "go.mod OK" || { echo "go.mod missing"; exit 1; }
+            [ -f "main.go" ] && echo "main.go OK" || { echo "main.go missing"; exit 1; }
+            [ -f ".devops/Dockerfile" ] && echo "Dockerfile OK" || { echo "Dockerfile missing"; exit 1; }
+            
+            echo "Setup Go..."
+            go version
+            go mod download
+            go mod verify
+          '''
+        }
+      }
+    }
+
+    stage('Tests & Quality') {
+      parallel {
+        stage('Unit Tests') {
+          steps {
+            container('golang') {
+              sh '''
+                set -e
+                echo "Running unit tests..."
+                go vet ./...
+                go test ./... -v -coverprofile=coverage.out -covermode=atomic -timeout=5m
+                echo "Coverage summary:"
+                go tool cover -func=coverage.out | tail -1
+              '''
+            }
+          }
+          post {
+            always {
+              archiveArtifacts artifacts: 'coverage.out', fingerprint: true, allowEmptyArchive: true
+            }
+          }
+        }
+        
+        stage('Build Validation') {
+          steps {
+            container('golang') {
+              sh '''
+                set -e
+                echo "Build validation..."
+                go build -v -ldflags="-X main.Version=${GIT_SHA}" -o tm-backend main.go
+                ls -la tm-backend
+                
+                # GENERAR REPORTES AQUI DENTRO DEL CONTAINER GOLANG
+                echo "Generando reportes para email..."
+                mkdir -p build-reports
+                
+                # Reporte de coverage Go
+                if [ -f "coverage.out" ]; then
+                  echo "=== COVERAGE REPORT ===" > build-reports/go-coverage.txt
+                  go tool cover -func=coverage.out >> build-reports/go-coverage.txt
+                  echo "" >> build-reports/go-coverage.txt
+                  echo "=== COVERAGE SUMMARY ===" >> build-reports/go-coverage.txt
+                  go tool cover -func=coverage.out | tail -1 >> build-reports/go-coverage.txt
+                fi
+                
+                # Build info general
+                echo "=== BUILD INFORMATION ===" > build-reports/build-info.txt
+                echo "Project: Template Maker Backend" >> build-reports/build-info.txt
+                echo "Build: #${BUILD_NUMBER}" >> build-reports/build-info.txt
+                echo "SHA: ${GIT_SHA}" >> build-reports/build-info.txt
+                echo "Branch: ${GIT_BRANCH}" >> build-reports/build-info.txt
+                echo "Target Environment: ${TARGET_ENV}" >> build-reports/build-info.txt
+                echo "Deploy Tag: ${DEPLOY_TAG}" >> build-reports/build-info.txt
+                echo "Go Version: ${GO_VERSION}" >> build-reports/build-info.txt
+                
+                # Información de documentación
+                if [ -d "docs" ]; then
+                  echo "=== SWAGGER DOCUMENTATION ===" > build-reports/docs-info.txt
+                  ls -la docs/ >> build-reports/docs-info.txt
+                  if [ -f "docs/api.json" ]; then
+                    echo "" >> build-reports/docs-info.txt
+                    echo "API JSON Size: $(wc -c < docs/api.json) bytes" >> build-reports/docs-info.txt
+                  fi
+                fi
+                
+                echo "Reportes generados en build-reports/"
+                ls -la build-reports/
+              '''
+            }
+          }
+          post {
+            always {
+              archiveArtifacts artifacts: 'tm-backend', fingerprint: true, allowEmptyArchive: true
+              archiveArtifacts artifacts: 'build-reports/*.txt', fingerprint: true, allowEmptyArchive: true
+            }
+          }
+        }
+      }
+    }
+
+    stage('SonarQube Analysis') {
+      when {
+        expression { params.SKIP_SONAR == false }
+      }
+      steps {
+        container('sonar') {
+          withCredentials([string(credentialsId: 'sonarqube-token', variable: 'SONAR_TOKEN')]) {
+            sh '''
+              sonar-scanner \
+                -Dsonar.projectKey=${SONAR_PROJECT_KEY} \
+                -Dsonar.projectName="Template Maker Backend" \
+                -Dsonar.projectVersion=${DEPLOY_TAG} \
+                -Dsonar.sources=${SONAR_SOURCES} \
+                -Dsonar.exclusions=${SONAR_EXCLUSIONS} \
+                -Dsonar.go.coverage.reportPaths=coverage.out \
+                -Dsonar.sourceEncoding=UTF-8 \
+                -Dsonar.host.url=${SONAR_HOST_URL} \
+                -Dsonar.token=$SONAR_TOKEN \
+                -Dsonar.scm.revision=${GIT_SHA}
+            '''
+          }
+        }
+      }
+    }
+
+    stage('Docker Build & Push') {
+      steps {
+        container('kaniko') {
+          withCredentials([usernamePassword(credentialsId: env.DOCKERHUB_CREDS, usernameVariable: 'DH_USER', passwordVariable: 'DH_PASS')]) {
+            sh '''
+              set -euo pipefail
+              
+              echo "Building Docker image..."
+              echo "Repository: ${IMAGE_REPO}"
+              echo "Tag: ${DEPLOY_TAG}"
+              echo "Target environment: ${TARGET_ENV}"
+              
+              echo "Verificando WeasyPrint dependencies..."
+              REQUIRED_DEPS="libpango-1.0-0 libharfbuzz0b libpangoft2-1.0-0 libharfbuzz-subset0"
+              for dep in $REQUIRED_DEPS; do
+                grep -q "$dep" .devops/Dockerfile && echo "$dep OK" || echo "$dep missing"
+              done
+              
+              grep -q "weasyprint" .devops/Dockerfile && echo "WeasyPrint OK" || echo "WeasyPrint missing"
+              
+              mkdir -p /kaniko/.docker
+              AUTH=$(printf "%s" "${DH_USER}:${DH_PASS}" | base64 | tr -d '\\n')
+              cat > /kaniko/.docker/config.json <<EOF
+{
+  "auths": {
+    "https://index.docker.io/v1/": {
+      "auth": "${AUTH}"
+    }
+  }
+}
+EOF
+              
+              echo "Executing Kaniko..."
+              /kaniko/executor \
+                --verbosity=info \
+                --context . \
+                --dockerfile .devops/Dockerfile \
+                --destination "${IMAGE_REPO}:${DEPLOY_TAG}" \
+                --destination "${IMAGE_REPO}:latest" \
+                --build-arg GO_VERSION="${GO_VERSION}" \
+                --build-arg VERSION="${GIT_SHA}" \
+                --build-arg BUILD_TIME="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+                --cache=true \
+                --cache-ttl=168h \
+                --digest-file=image-digest.txt
+              
+              echo "Docker image built and pushed successfully"
+              [ -f image-digest.txt ] && echo "Image digest: $(cat image-digest.txt)"
+              echo "Image available at: ${IMAGE_REPO}:${DEPLOY_TAG}"
+            '''
+          }
+        }
+      }
+      post {
+        always {
+          archiveArtifacts artifacts: 'image-digest.txt', fingerprint: true, allowEmptyArchive: true
+        }
+      }
+    }
+
+    stage('Update GitOps') {
+      when {
+        expression { params.SKIP_GITOPS == false }
+      }
+      steps {
+        container('golang') {
+          withCredentials([usernamePassword(credentialsId: env.GITOPS_CREDS, usernameVariable: 'GIT_USER', passwordVariable: 'GIT_TOKEN')]) {
+            sh '''
+              set -eu
+              
+              echo "Updating GitOps repository"
+              echo "Environment: ${TARGET_ENV}"
+              echo "Image tag: ${DEPLOY_TAG}"
+              
+              WORK_DIR=$(mktemp -d)
+              trap "rm -rf $WORK_DIR" EXIT
+              cd "$WORK_DIR"
+              
+              git config --global user.email "ci@templatemaker.jenkins"
+              git config --global user.name "Template Maker CI"
+              git config --global credential.helper store
+              echo "https://${GIT_USER}:${GIT_TOKEN}@gitlab.com" > ~/.git-credentials
+              
+              echo "Cloning GitOps repository..."
+              git clone --branch ${GITOPS_BRANCH} ${GITOPS_REPO_URL} gitops-repo
+              cd gitops-repo
+              
+              if [ ! -f "${GITOPS_VALUES_PATH}" ]; then
+                echo "File ${GITOPS_VALUES_PATH} not found"
+                find . -name "values.yaml" -type f | head -5
+                exit 1
+              fi
+              
+              echo "Current values:"
+              grep -A 3 -B 1 "image:" "${GITOPS_VALUES_PATH}" || echo "No image section found"
+              
+              cp "${GITOPS_VALUES_PATH}" "${GITOPS_VALUES_PATH}.backup"
+              awk -v repo="${IMAGE_REPO_VALUES}" -v tag="${DEPLOY_TAG}" '
+                BEGIN { in_image=0; updated_repo=0; updated_tag=0 }
+                /^image:/ { 
+                  print; 
+                  in_image=1; 
+                  next 
+                }
+                in_image && /^[[:space:]]+repository:/ { 
+                  print "  repository: " repo
+                  updated_repo=1
+                  next 
+                }
+                in_image && /^[[:space:]]+tag:/ { 
+                  print "  tag: \\"" tag "\\""
+                  updated_tag=1
+                  next 
+                }
+                in_image && /^[^[:space:]]/ { 
+                  in_image=0 
+                }
+                { print }
+                END { 
+                  if (!updated_repo || !updated_tag) {
+                    print "ERROR: Could not update repository or tag" > "/dev/stderr"
+                    exit 1
+                  }
+                }
+              ' "${GITOPS_VALUES_PATH}.backup" > "${GITOPS_VALUES_PATH}"
+              
+              echo "Updated values:"
+              grep -A 3 -B 1 "image:" "${GITOPS_VALUES_PATH}"
+              
+              if git diff --quiet "${GITOPS_VALUES_PATH}"; then
+                echo "No changes to apply"
+                exit 0
+              fi
+              
+              git add "${GITOPS_VALUES_PATH}"
+              git commit -m "ci(tm-backend): deploy ${DEPLOY_TAG} to ${TARGET_ENV}
+
+Environment: ${TARGET_ENV}
+Image: ${IMAGE_REPO_VALUES}:${DEPLOY_TAG}  
+SHA: ${GIT_SHA}
+Build: #${BUILD_NUMBER}"
+              
+              echo "Pushing changes to GitOps..."
+              git push origin ${GITOPS_BRANCH}
+              
+              echo "GitOps repository updated successfully"
+            '''
+          }
+        }
+      }
+    }
+
+  }
+
+  post {
+    always {
+      script {
+        def duration = currentBuild.durationString.replace(' and counting', '')
+        echo """
+Pipeline Completed
+Summary:
+  SHA: ${env.GIT_SHA ?: 'unknown'}
+  Branch: ${env.GIT_BRANCH ?: 'unknown'}
+  Deploy Tag: ${env.DEPLOY_TAG ?: 'unknown'}
+  Target Environment: ${env.TARGET_ENV ?: 'unknown'}
+  Duration: ${duration}
+  Build: #${env.BUILD_NUMBER}
+        """
+      }
+      
+      // Email con reportes (los reportes ya se generaron en Build Validation)
+      emailext(
+        to: 'alberto.sanchez@shipedge.com',
+        subject: "[${env.JOB_NAME} #${env.BUILD_NUMBER}] Template Maker Backend - ${currentBuild.currentResult}",
+        body: """
+          <h2>Template Maker Backend CI/CD Report</h2>
+          <p><strong>Build:</strong> ${env.JOB_NAME} #${env.BUILD_NUMBER}</p>
+          <p><strong>Status:</strong> <span style="color: ${currentBuild.currentResult == 'SUCCESS' ? 'green' : 'red'};">${currentBuild.currentResult}</span></p>
+          <p><strong>Duration:</strong> ${currentBuild.durationString.replace(' and counting', '')}</p>
+          
+          <h3>Build Details</h3>
+          <ul>
+            <li><strong>SHA:</strong> ${env.GIT_SHA ?: 'unknown'}</li>
+            <li><strong>Branch:</strong> ${env.GIT_BRANCH ?: 'unknown'}</li>
+            <li><strong>Target Environment:</strong> ${env.TARGET_ENV ?: 'unknown'}</li>
+            <li><strong>Deploy Tag:</strong> ${env.DEPLOY_TAG ?: 'unknown'}</li>
+          </ul>
+          
+          ${currentBuild.currentResult == 'SUCCESS' ? """
+          <h3>Deployment Info</h3>
+          <ul>
+            <li><strong>Docker Image:</strong> ${env.IMAGE_REPO}:${env.DEPLOY_TAG}</li>
+            <li><strong>GitOps:</strong> ${params.SKIP_GITOPS ? 'Skipped' : 'Updated'}</li>
+            <li><strong>SonarQube:</strong> ${params.SKIP_SONAR ? 'Skipped' : 'Analyzed'}</li>
+          </ul>
+          """ : """
+          <h3>Failure Information</h3>
+          <p style="color: red;">Pipeline failed. Check Jenkins logs for details.</p>
+          """}
+          
+          <p>Adjunto tienes los reportes de coverage, build info y detalles del deployment.</p>
+          
+          <hr>
+          <p><em>Jenkins CI/CD - Template Maker Backend</em></p>
+        """,
+        attachmentsPattern: 'build-reports/*.txt',
+        mimeType: 'text/html'
+      )
+    }
+    
+    success {
+      echo """
+PIPELINE SUCCESS!
+
+Docker Image: ${env.IMAGE_REPO}:${env.DEPLOY_TAG}
+GitOps updated for environment: ${env.TARGET_ENV}
+
+Next steps:
+  1. Image pushed to Docker Hub
+  2. GitOps repository updated
+  3. ArgoCD will detect changes  
+  4. Automated deployment in progress
+      """
+    }
+    
+    failure {
+      echo "PIPELINE FAILED - Check logs and retry"
+    }
+  }
+}

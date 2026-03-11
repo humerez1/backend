@@ -1,0 +1,11 @@
+.env
+tmp/*
+templates/*
+templates/templateBase.html
+launch.json
+assets/imgs
+settings.json
+.DS_Store
+bin/*
+sonar-project.properties
+docs/oas.yml

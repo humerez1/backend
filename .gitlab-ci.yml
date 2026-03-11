@@ -1,0 +1,16 @@
+stages:
+  - test
+  - build
+  - deploy
+
+variables:
+  DOCKER_TAG: $CI_COMMIT_SHORT_SHA-$CI_COMMIT_REF_SLUG
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_COMMIT_BRANCH == "develop"
+
+include:
+  - local: '/.gitlab/develop.yml'
