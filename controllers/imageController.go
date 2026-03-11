@@ -132,9 +132,9 @@ func (ic *ImageController) Upload(c *fiber.Ctx) error {
 	warehouseIdStr := c.FormValue("warehouse_id")
 	warehouseId, _ := strconv.Atoi(warehouseIdStr)
 	image := models.Image{
-		Name:        name,
-		Image:       filename,
-		WarehouseID: uint(warehouseId),
+		Name:  name,
+		Image: filename,
+		// WarehouseID: uint(warehouseId),
 	}
 	warehouse := models.Warehouse{}
 	if err := ic.ImageService.VerifyWarehouseById(&warehouse, uint(warehouseId)); err != nil {

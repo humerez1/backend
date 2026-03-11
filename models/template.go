@@ -34,4 +34,6 @@ type Template struct {
 	Grape        string          `json:"grape" db:"grape"`
 	Api          string          `json:"api" db:"api"`
 	// TagName      string          `json:"tagName" db:"tagName"`
+	Application   Application `json:"application" gorm:"foreignKey:ApplicationId;references:ID"`
+	ApplicationId uint        `json:"application_id"`
 }
